@@ -1,0 +1,24 @@
+# Canonical published text artefacts are LF on every platform.
+#
+# Without this file a Windows checkout with core.autocrlf=true rewrites
+# certificates, digits files, Python sources and documentation to CRLF;
+# byte counts and SHA-256 values in SHA256SUMS.txt then no longer match.
+# Keep new canonical artefacts LF.  Historical combined v6 files
+# (A_1100000.txt, 1100000/, 1100000v2/) are preserved as committed; the
+# canonical split files are A_1100000_certified.txt and A_1100000_digits.txt.
+
+* text=auto eol=lf
+
+*.py   text eol=lf
+*.txt  text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.lean text eol=lf
+*.cff  text eol=lf
+*.yml  text eol=lf
+*.sh   text eol=lf
+*.ps1  text eol=lf
+
+# Binary caches, if ever created locally, are never line-ending converted.
+*.pkl  binary

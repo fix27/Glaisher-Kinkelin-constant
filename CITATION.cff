@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: >-
+  If you use these data, code or the computed digits, please cite this
+  repository. No archival DOI has been assigned to this repository yet.
+title: "Glaisher-Kinkelin constant: 1,100,000 decimal digits"
+type: software
+authors:
+  - family-names: Pozdnyakov
+    given-names: Konstantin Nikolaevich
+    affiliation: "Surgut, Khanty-Mansi Autonomous Okrug - Yugra, Russia"
+    email: fix@inbox.ru
+    alias: fix27
+version: "1100000"
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/fix27/Glaisher-Kinkelin-constant"
+keywords:
+  - Glaisher-Kinkelin constant
+  - interval arithmetic
+  - Arb
+  - certified computation
+  - Borwein formula
+  - Chebyshev fast doubling
+  - OEIS A074962
+abstract: >-
+  Interval certificate for the first 1,100,000 decimal digits of the
+  Glaisher-Kinkelin constant A = exp((gamma + ln(2*pi))/12 - zeta'(2)/(2*pi^2)),
+  produced by glaisher_v6 (archived run 1100000v2: n=1,436,889 terms,
+  P=3,654,181 bits, 6 processes, 79,375.415 s). The canonical certificate
+  stores exact dyadic endpoints A_lo < A_hi with
+  floor(10^1100000 * A_lo) = floor(10^1100000 * A_hi) equal to the separate
+  digits file; the interval width is 1.769595e-1100011 (about 11 guard
+  digits). A pure-standard-library verifier checks the serialized interval,
+  digits, digest and 109-digit OEIS A074962 prefix. A full independent Arb
+  re-audit was not run; the overall verification status is INCOMPLETE.
+  Citation metadata contains no DOI because none has been assigned.
+references:
+  - type: webpage
+    title: "Decimal expansion of the Glaisher-Kinkelin constant (OEIS A074962)"
+    authors:
+      - name: "OEIS Foundation Inc."
+    url: "https://oeis.org/A074962"
+    date-accessed: 2026-12-17

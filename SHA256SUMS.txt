@@ -1,0 +1,29 @@
+# SHA-256 checksums for the canonical Glaisher-Kinkelin 1,100,000-digit artifacts and tools.
+# Canonical form: ASCII, LF line endings, no BOM (see .gitattributes).
+# These hashes are a reference, not a proof: verify them against an independent copy.
+# Verify all files with:  sha256sum -c SHA256SUMS.txt
+# Verify the certificate and digits with:
+#   python verification/verify_certificate.py \
+#       --cert A_1100000_certified.txt --digits-file A_1100000_digits.txt \
+#       --sha256-manifest SHA256SUMS.txt
+# Legacy combined v6 files are intentionally not listed here; their provenance is documented in A_1100000_digit_counts.md.
+b40833f9e19f4d6105754f8a6128ef66dd4c66d40982748844039dd425543db7  A_1100000_certified.txt
+5a934a2969222622b0faa3789be715801b205060f72f3c8db6580725f3e1d574  A_1100000_digits.txt
+e09d62f7b8fbb6e14a4aeda8f77eed4d1fcccdd954546e3950495f7e16e5a08b  A_1100000_digit_counts.md
+654befd55f797f447b4a9de2a194d897ee1e67aa05bb5309e8094b09ecb89410  glaisher_kinkelin_v7.py
+daab900863712b1309eb473bc27b09a488a1859c29503859d28307c5b17f3cfd  verification/certificate.py
+9d41f101caa225ff79156742671325fb98cf23df24b4b5645bd198db90fb80ab  verification/verify_certificate.py
+f2f18b30706620172a3d429a425627bb91b4fecafed90526b6333942daf44eb4  verification/test_certificate.py
+3a4e65cd1e6fcbfafb4263a362143a9db5fdda610524ecfc83c6196e1e42e641  verification/README.md
+42912092dad75a588aaaa25c6f2488a2a8a8ef509153bf060f38bc411007584c  PROOF.md
+d8cfdbe96b8c24cef7b671cec32d719127b594680f43cb405b9c77bbd6855968  README.md
+110ae04a087175e7b3cb8fbe1f71714e4d2d6856ac8c884f332e293a502a4f8e  CITATION.cff
+5e545f39c88733de899e35fefc1ac677a353026313258fd59c044aa00a67018b  .zenodo.json
+3a15e7955dfa07709bef5a63a36fa774356604fa8b1b9614bafe52a559375040  .gitattributes
+c208d755d84c0ae63364674b99895bde647184f0d19681a578bfe9f92729a048  .gitignore
+d11222bd9026d8df742585afbc90fcd4298f68231f5b767dd297706534278b19  lean/GlaisherDecimalCell.lean
+f48ec300aa36abbbf7a88abac381f2bbb8f6931d2284399c2e2616c501068311  lean/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean/lean-toolchain
+6bf6b3d931827ca4a9cb85067fce571044b0035c4f4839261620bbf8a55ff52d  lean/README.md
+8807c8a57c26ea94f92da5e7311cf98404d50528b03444cd573d7bd4da5898ad  lean/OPEN_ITEMS.md
+8f5def9a4ab4de8595c14e0364c080bbd5396821859e1f220a50e78dd4381b69  lean/.gitignore
