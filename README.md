@@ -29,7 +29,7 @@ $$
 | Конвертер объединённого v6-вывода | [`scripts/split_v6_output.py`](scripts/split_v6_output.py) |
 | Генератор превью | [`scripts/make_preview.py`](scripts/make_preview.py) |
 | Генератор с раздельными файлами | [`glaisher_kinkelin_v7.py`](glaisher_kinkelin_v7.py) |
-| Lean-набросок шага сертификации | [`lean/`](lean/README.md) |
+| Lean-пакет шага сертификации | [`lean/`](lean/README.md) |
 | Статья | [`paper/main-1500000.tex`](paper/main-1500000.tex), [`result_gk_1500000.pdf`](result_gk_1500000.pdf) |
 | История версий | [`CHANGELOG.md`](CHANGELOG.md) |
 | Хеши канонических файлов | [`SHA256SUMS.txt`](SHA256SUMS.txt) |
@@ -118,9 +118,12 @@ python scripts/make_preview.py \
   `python glaisher_kinkelin_v7.py --self-test` (Python 3.15.2,
   `python-flint` 0.9.0). Математика v7 совпадает с v6; изменён только формат
   записи результата.
-- Lean-пакет в [`lean/`](lean/README.md) **не скомпилирован** в рамках этого
-  релиза и относится к более раннему сертификату на 1 100 000 знаков. Файл
-  не содержит `sorry`/`axiom`, но это не заменяет проверку ядром.
+- Lean-пакет в [`lean/`](lean/README.md) **скомпилирован** 19.12.2026 в
+  Lean `v4.36.0` / Mathlib `v4.36.0` (`lake build` проходит). Он содержит
+  формальную спецификацию алгоритма Борвейна, доказанные оценки
+  фиксированной точки и теорему сертификации цифр, но по-прежнему не
+  формализует аналитическую оценку хвоста Борвейна/Коши и не проверяет
+  конкретный сертификат на 1 500 000 знаков.
 
 ## Воспроизведение
 
@@ -147,10 +150,14 @@ v6 использовал 40 ГиБ бюджета RAM и около 29.7 час
 
 [`PROOF.md`](PROOF.md) выводит оценку остатка Борвейна, константу
 $12e^{\pi/4}$ для производной по формуле Коши, ошибку фиксированной точки и
-условие сертификации цифр. В [`lean/`](lean/README.md) вынесена общая лемма
-о невозможности пересечь десятичную ячейку при совпадении floor у dyadic-
-границ (адаптирована из раздела D Lean-пакета Golomb–Dickman); она **не**
-формализует аналитическую часть и не проверяет конкретные 1 500 000 знаков.
+условие сертификации цифр. В [`lean/`](lean/README.md) формально определены
+постоянная, коэффициенты Борвейна и бюджеты ошибок; доказаны главная теорема
+сертификации `certification_implies_correct_digits`, вещественный мост от
+dyadic-границ `certified_digits_sound`, локальная оценка фиксированной точки
+и глобальная суммовая оценка `fixed_point_error_bound`; общая лемма о
+десятичной ячейке сохранена в `GlaisherDecimalCell.lean`. Аналитическая
+оценка хвоста (`BorweinTailEstimate`) и тождество Чебышёва пока не
+формализованы, конкретные 1 500 000 знаков ядром Lean не проверяются.
 Открытые пункты — в [`lean/OPEN_ITEMS.md`](lean/OPEN_ITEMS.md).
 
 ## Файлы и происхождение
@@ -211,9 +218,13 @@ values. This is a consistency check of the serialized interval and files,
 overall status is `INCOMPLETE`, not `PASS`.
 
 `glaisher_kinkelin_v7.py` keeps the v6 mathematics and writes the split
-files. A Lean 4 / Mathlib skeleton in `lean/` adapts the generic decimal-cell
-isolation lemma from the Golomb–Dickman project; it was not compiled for this
-release and still targets the earlier 1,100,000-digit certificate. Citation
+files. The Lean 4 / Mathlib package in `lean/` compiles with Lean `v4.36.0`
+and Mathlib `v4.36.0`; it formalizes the Borwein coefficients and error
+budgets, the decimal-cell isolation lemma, the main certification theorem
+`certification_implies_correct_digits`, and the dyadic bridge
+`certified_digits_sound`. The analytic Borwein/Cauchy tail estimate and the
+Chebyshev identity remain unformalized, and the concrete 1,500,000-digit
+certificate is not checked by the Lean kernel. Citation
 metadata (`CITATION.cff`, `.zenodo.json`) intentionally contains no DOI
 because none has been assigned. License: MIT.
 

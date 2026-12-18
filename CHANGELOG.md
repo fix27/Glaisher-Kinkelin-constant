@@ -6,6 +6,30 @@ in this file. The format follows
 numeric release versions matching the certified digit count
 (tag `v1500000`).
 
+## [Unreleased]
+
+### Added
+
+- `lean/GlaisherKinkelinCore.lean`: Lean 4.36 specification of the
+  Glaisher–Kinkelin constant, Borwein coefficients `u_k`/`d_n`/`w_m`,
+  analytic error budgets, proved local and summed fixed-point bounds, and
+  the main decimal certification theorem
+  `certification_implies_correct_digits`.
+- `lean/GlaisherKinkelin.lean`: umbrella module and real-valued bridge
+  `certified_digits_sound` from exact dyadic certificate floors to the
+  certification theorem.
+
+### Changed
+
+- `lean/lakefile.toml` now builds the `GlaisherKinkelin` library with the
+  new modules; `lean/lake-manifest.json` records the fetched Mathlib
+  `v4.36.0` dependency graph.
+- `lean/README.md`, `lean/OPEN_ITEMS.md`, root `README.md`, and `PROOF.md`
+  document the successful Lean 4.36 / Mathlib 4.36 build and the remaining
+  unformalized analytic obligations.
+- `SHA256SUMS.txt` refreshed for the changed documentation and Lake files,
+  and now also lists the new Lean modules.
+
 ## [1500000] - 2026-12-18
 
 ### Added
