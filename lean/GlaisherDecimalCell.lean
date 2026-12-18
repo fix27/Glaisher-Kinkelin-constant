@@ -13,11 +13,13 @@ rational `x` in [A_lo, A_hi] then lies in the half-open decimal cell
 [n / 10^D, (n+1) / 10^D).  This is the mathematical content of the integer
 check performed by `verification/certificate.py`.
 
-STATUS: NOT COMPILED.  Lean/Lake were not available in the environment used
-to prepare this package.  The file contains no unfinished proof placeholders
-and declares no axioms, but that is not a substitute for a kernel check.  It does
-not formalize the analytic Borwein/Cauchy bounds, Arb correctness, or the
-concrete 1,100,000-digit integer computation; see README.md and OPEN_ITEMS.md.
+STATUS: NOT COMPILED as part of the 1,500,000-digit release.  The file
+contains no unfinished proof placeholders and declares no axioms, but that is
+not a substitute for a kernel check.  It does not formalize the analytic
+Borwein/Cauchy bounds, Arb correctness, or a concrete million-digit integer
+computation; the package's concrete target remains the earlier 1,100,000-digit
+certificate (S = 3,654,186).  The current 1,500,000-digit certificate
+(S = 4,982,958) is not covered; see README.md and OPEN_ITEMS.md.
 -/
 
 import Mathlib

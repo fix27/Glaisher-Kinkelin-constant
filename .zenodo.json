@@ -1,6 +1,6 @@
 {
-  "title": "Glaisher-Kinkelin constant: 1,100,000 decimal digits",
-  "description": "<p>Interval certificate for the first <b>1,100,000 decimal digits</b> of the Glaisher-Kinkelin constant</p><p style=\"text-align:center\">A = exp((&gamma; + ln 2&pi;)/12 &minus; &zeta;&prime;(2)/(2&pi;<sup>2</sup>)) = 1.282427129100622636875342568869791727767688927325&hellip;</p><p>The computation uses Borwein's formula for &eta;&prime;(2), exact Chebyshev fast doubling for d<sub>n</sub> = T<sub>n</sub>(3), prime-indexed fixed-point coefficients and Arb interval assembly (python-flint), with explicit Borwein-tail and Cauchy-derivative bounds from PROOF.md. The archived run <code>1100000v2</code> of <code>glaisher_v6</code> used n = 1,436,889, P = 3,654,181 bits, 6 processes and 20 GiB memory budget in 79,375.415 s. The canonical certificate stores dyadic endpoints A<sub>lo</sub> &lt; A<sub>hi</sub> such that floor(10<sup>1100000</sup> A<sub>lo</sub>) = floor(10<sup>1100000</sup> A<sub>hi</sub>) equals the separate digits file; the interval width is 1.769595 &times; 10<sup>&minus;1100011</sup> (about 11 guard digits).</p><p><b>Verification status:</b> the pure-standard-library checker validates ASCII/LF format, metadata consistency, the dyadic decimal-cell floor equality, interval width, internal SHA-256 digest and the 109-digit OEIS A074962 prefix. This is a consistency check of the serialized interval and files. A full independent Arb re-audit was <b>not run</b>; the overall status is <b>INCOMPLETE</b>, not PASS. The Lean skeleton in <code>lean/</code> was not compiled and does not formalize the analytic bounds or the concrete big-integer computation. No archival DOI has been assigned.</p>",
+  "title": "Glaisher-Kinkelin constant: 1,500,000 decimal digits",
+  "description": "<p>Interval certificate for the first <b>1,500,000 decimal digits</b> of the Glaisher-Kinkelin constant</p><p style=\"text-align:center\">A = exp((&gamma; + ln 2&pi;)/12 &minus; &zeta;&prime;(2)/(2&pi;<sup>2</sup>)) = 1.282427129100622636875342568869791727767688927325&hellip;</p><p>The computation uses Borwein's formula for &eta;&prime;(2), exact Chebyshev fast doubling for d<sub>n</sub> = T<sub>n</sub>(3), prime-indexed fixed-point coefficients and Arb interval assembly (python-flint), with explicit Borwein-tail and Cauchy-derivative bounds from PROOF.md. The archived run <code>1500000</code> of <code>glaisher_v6</code> used n = 1,959,388, required precision bits = 4,982,925, fixed-point scale P = 4,982,953 bits, work precision 4,983,265 bits, 12 processes and a 40 GiB memory budget in 106,937.504 s. The canonical certificate stores dyadic endpoints A<sub>lo</sub> &lt; A<sub>hi</sub> with scale S = 4,982,958 such that floor(10<sup>1500000</sup> A<sub>lo</sub>) = floor(10<sup>1500000</sup> A<sub>hi</sub>) equals the separate digits file; the interval width is 1.669535 &times; 10<sup>&minus;1500011</sup> (about 11 guard digits). The first 1,100,000 digits are byte-identical to the earlier 1,100,000-digit canonical result.</p><p><b>Verification status:</b> the pure-standard-library checker validates ASCII/LF format, metadata consistency, the dyadic decimal-cell floor equality, interval width, internal SHA-256 digest, the 109-digit OEIS A074962 prefix, and the canonical 1,500,000-digit pair. This is a consistency check of the serialized interval and files. A full independent Arb re-audit of the 1,500,000-digit run was <b>not run</b>; the overall status is <b>INCOMPLETE</b>, not PASS. The Lean skeleton in <code>lean/</code> was not compiled for this release, targets the earlier 1,100,000-digit certificate, and does not formalize the analytic bounds or the concrete 1,500,000-digit big-integer computation. No archival DOI has been assigned in this metadata file.</p>",
   "creators": [
     {
       "name": "Pozdnyakov, Konstantin Nikolaevich",
@@ -10,8 +10,8 @@
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
-  "publication_date": "2026-12-17",
-  "version": "1100000",
+  "publication_date": "2026-12-18",
+  "version": "1500000",
   "language": "eng",
   "keywords": [
     "Glaisher-Kinkelin constant",
@@ -34,5 +34,5 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Computed by Konstantin Nikolaevich Pozdnyakov (Surgut, KhMAO - Yugra, Russia), fix@inbox.ru. Canonical certificate and digits were split from the archived combined v6 output 1100000v2/A_1100000.txt; the digits were not changed. The pure-stdlib verifier passes, but no full independent Arb re-audit was run, so the overall status is INCOMPLETE. No Zenodo DOI has been assigned; none is invented here."
+  "notes": "Computed by Konstantin Nikolaevich Pozdnyakov (Surgut, KhMAO - Yugra, Russia), fix@inbox.ru. Canonical certificate and digits were split from the archived combined v6 output 1500000/A_1500000.txt by scripts/split_v6_output.py; the digits were not changed. The pure-stdlib verifier and the test suite pass for the serialized interval and files, and the first 1,100,000 digits match the earlier canonical artifact, but no full independent Arb re-audit was run, so the overall status is INCOMPLETE. No Zenodo DOI has been assigned; none is invented here."
 }

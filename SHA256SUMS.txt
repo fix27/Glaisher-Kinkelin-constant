@@ -1,29 +1,39 @@
-# SHA-256 checksums for the canonical Glaisher-Kinkelin 1,100,000-digit artifacts and tools.
+# SHA-256 checksums for the canonical Glaisher-Kinkelin 1,500,000-digit and 1,100,000-digit artifacts, code, paper and documentation.
 # Canonical form: ASCII, LF line endings, no BOM (see .gitattributes).
 # These hashes are a reference, not a proof: verify them against an independent copy.
 # Verify all files with:  sha256sum -c SHA256SUMS.txt
 # Verify the certificate and digits with:
-#   python verification/verify_certificate.py \
-#       --cert A_1100000_certified.txt --digits-file A_1100000_digits.txt \
+#   python verification/verify_certificate.py \\
+#       --cert A_1500000_certified.txt --digits-file A_1500000_digits.txt \\
 #       --sha256-manifest SHA256SUMS.txt
-# Legacy combined v6 files are intentionally not listed here; their provenance is documented in A_1100000_digit_counts.md.
+# Legacy combined v6 files are intentionally not listed here; their provenance and hashes are documented in README.md, RELEASE_v1500000.md and A_1500000_digit_counts.md.
+80e4e87734f9b3c837e8044c200c2dbf7c10f46be383aefe956237e6791332d4  A_1500000_certified.txt
+4c3df3f2f8aef3f9342c4c99640d5c58f1482658f732844fb9106df8748ec992  A_1500000_digits.txt
+c3075f73f324051cced3d1debe64c658556cf5def32bd1dc4c3c3d40e18c7ba2  A_1500000_digit_counts.md
+275a6eb38c803b369efc293b87cf397d4353053121a45c471d14b52ab9c86338  A_1500000_preview.txt
 b40833f9e19f4d6105754f8a6128ef66dd4c66d40982748844039dd425543db7  A_1100000_certified.txt
 5a934a2969222622b0faa3789be715801b205060f72f3c8db6580725f3e1d574  A_1100000_digits.txt
 e09d62f7b8fbb6e14a4aeda8f77eed4d1fcccdd954546e3950495f7e16e5a08b  A_1100000_digit_counts.md
-654befd55f797f447b4a9de2a194d897ee1e67aa05bb5309e8094b09ecb89410  glaisher_kinkelin_v7.py
+886207279afdeda512decb2603ba90f27134f9cc44d21c85bc82a61efdb290b6  glaisher_kinkelin_v7.py
+5e103bfe63757ccd32cf2ef78427fea6d1f857e79389ec12ef2a36dccfc9532b  scripts/split_v6_output.py
+a70c0c91c0f27b95ee800220598169053e3da5dcea58dce7207f25cb9f266599  scripts/make_preview.py
 daab900863712b1309eb473bc27b09a488a1859c29503859d28307c5b17f3cfd  verification/certificate.py
 9d41f101caa225ff79156742671325fb98cf23df24b4b5645bd198db90fb80ab  verification/verify_certificate.py
-f2f18b30706620172a3d429a425627bb91b4fecafed90526b6333942daf44eb4  verification/test_certificate.py
-3a4e65cd1e6fcbfafb4263a362143a9db5fdda610524ecfc83c6196e1e42e641  verification/README.md
-42912092dad75a588aaaa25c6f2488a2a8a8ef509153bf060f38bc411007584c  PROOF.md
-d8cfdbe96b8c24cef7b671cec32d719127b594680f43cb405b9c77bbd6855968  README.md
-110ae04a087175e7b3cb8fbe1f71714e4d2d6856ac8c884f332e293a502a4f8e  CITATION.cff
-5e545f39c88733de899e35fefc1ac677a353026313258fd59c044aa00a67018b  .zenodo.json
-3a15e7955dfa07709bef5a63a36fa774356604fa8b1b9614bafe52a559375040  .gitattributes
-c208d755d84c0ae63364674b99895bde647184f0d19681a578bfe9f92729a048  .gitignore
-d11222bd9026d8df742585afbc90fcd4298f68231f5b767dd297706534278b19  lean/GlaisherDecimalCell.lean
+c1a67b5ebcc2d256ff397b98eefc40b0654e4b923e9cd787c1a3025ecc972c29  verification/test_certificate.py
+3194433e809bf93e3ddb1d3352cc7913bf1aed8cd07f7e3c638ae47815973ea5  verification/README.md
+85ec4d731d5d12afdc24d2088e5ba1a42eda8ca2d3e5d1c35a223acab58a26b7  PROOF.md
+85a3de39e33c3d69061aed67b078fc0c8b91ad1fbfa7fe8356b208e233a00aec  README.md
+86c46d6dbb36288cbc82057c00dd8a4bbc7ec8b7dd00c59f8f2231787bab8fab  CHANGELOG.md
+c4049b44b0f57a626d758e6a928c68303fb4d4ee5d624c743373f56c352392ba  RELEASE_v1500000.md
+18cc5b95e27512678a997fe2e350968cb24438928803a0cca3d485e344d7278c  CITATION.cff
+c370127731b9ba84f2b6a84a6ba3d4853d04e2074cc6db94b142550007e79698  .zenodo.json
+5377ed5ffe61ea9772084f7c81df3bcbfcb3a7125f8c76c710da26b995db996c  .gitattributes
+a336a10f3c84ddbd99d94bc2986826f1f3e7c3cccd5ee620e15e03586547c7c5  .gitignore
+33ce81f68709a910e3da89cdd1cfc16a38b2834215d247faa1d184d3bb2acfc1  paper/main-1500000.tex
+b3ae8affd097188ad3c469d55f03c6663d632cb4b1219e9da535d12ce4186223  result_gk_1500000.pdf
+dad0de8b24cb641ee388cc306e91dc656c8b196bb30893ab10620ffcdd7ebfc3  lean/GlaisherDecimalCell.lean
 f48ec300aa36abbbf7a88abac381f2bbb8f6931d2284399c2e2616c501068311  lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean/lean-toolchain
-6bf6b3d931827ca4a9cb85067fce571044b0035c4f4839261620bbf8a55ff52d  lean/README.md
-8807c8a57c26ea94f92da5e7311cf98404d50528b03444cd573d7bd4da5898ad  lean/OPEN_ITEMS.md
+072fc3cbdf3f37e0f5b5975f2b4fb53eabc7a181e5015ade4cb2065eb72e2016  lean/README.md
+bdcb6c5b51dda4bfc433e1ab06c80416073288d18c0759af992a1af190ef52bd  lean/OPEN_ITEMS.md
 8f5def9a4ab4de8595c14e0364c080bbd5396821859e1f220a50e78dd4381b69  lean/.gitignore

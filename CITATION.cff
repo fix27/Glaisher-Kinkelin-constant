@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: >-
   If you use these data, code or the computed digits, please cite this
   repository. No archival DOI has been assigned to this repository yet.
-title: "Glaisher-Kinkelin constant: 1,100,000 decimal digits"
+title: "Glaisher-Kinkelin constant: 1,500,000 decimal digits"
 type: software
 authors:
   - family-names: Pozdnyakov
@@ -10,8 +10,8 @@ authors:
     affiliation: "Surgut, Khanty-Mansi Autonomous Okrug - Yugra, Russia"
     email: fix@inbox.ru
     alias: fix27
-version: "1100000"
-date-released: 2026-12-17
+version: "1500000"
+date-released: 2026-12-18
 license: MIT
 repository-code: "https://github.com/fix27/Glaisher-Kinkelin-constant"
 keywords:
@@ -23,21 +23,24 @@ keywords:
   - Chebyshev fast doubling
   - OEIS A074962
 abstract: >-
-  Interval certificate for the first 1,100,000 decimal digits of the
+  Interval certificate for the first 1,500,000 decimal digits of the
   Glaisher-Kinkelin constant A = exp((gamma + ln(2*pi))/12 - zeta'(2)/(2*pi^2)),
-  produced by glaisher_v6 (archived run 1100000v2: n=1,436,889 terms,
-  P=3,654,181 bits, 6 processes, 79,375.415 s). The canonical certificate
-  stores exact dyadic endpoints A_lo < A_hi with
-  floor(10^1100000 * A_lo) = floor(10^1100000 * A_hi) equal to the separate
-  digits file; the interval width is 1.769595e-1100011 (about 11 guard
-  digits). A pure-standard-library verifier checks the serialized interval,
-  digits, digest and 109-digit OEIS A074962 prefix. A full independent Arb
-  re-audit was not run; the overall verification status is INCOMPLETE.
-  Citation metadata contains no DOI because none has been assigned.
+  produced by glaisher_v6 (archived run 1500000: n=1,959,388 terms,
+  bits=4,982,925, P=4,982,953 bits, work_prec=4,983,265 bits, 12 processes,
+  40 GiB memory budget, 106,937.504 s). The canonical certificate stores exact
+  dyadic endpoints A_lo < A_hi with S=4,982,958 and
+  floor(10^1500000 * A_lo) = floor(10^1500000 * A_hi) equal to the separate
+  digits file; the interval width is 1.669535e-1500011 (about 11 guard
+  digits). The first 1,100,000 digits are byte-identical to the earlier
+  canonical 1,100,000-digit artifact. A pure-standard-library verifier checks
+  the serialized interval, digits, digest and 109-digit OEIS A074962 prefix.
+  A full independent Arb re-audit of the 1,500,000-digit run was not run; the
+  overall verification status is INCOMPLETE. Citation metadata contains no DOI
+  because none has been assigned.
 references:
   - type: webpage
     title: "Decimal expansion of the Glaisher-Kinkelin constant (OEIS A074962)"
     authors:
       - name: "OEIS Foundation Inc."
     url: "https://oeis.org/A074962"
-    date-accessed: 2026-12-17
+    date-accessed: 2026-12-18

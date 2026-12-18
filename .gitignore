@@ -11,12 +11,23 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Temporary files written by atomic writers and test runs
+# Temporary files written by atomic writers, test runs and LaTeX builds
 *.tmp
 .pytest_cache/
+*.aux
+*.log
+*.out
+*.toc
+
+# Local archive bundles, if a maintainer builds one (optional; not needed
+# because the canonical 1,500,000-digit data is only about 4 MB in Git)
+*.tar.xz
+*.zip
+dist/
 
 # Lean/Lake build output (lean/.gitignore also covers its local .lake/)
 .lake/
 
 # NOTE: published certificates and digit files are tracked artefacts:
-# *_certified.txt, *_digits.txt and legacy A_1100000.txt must not be ignored.
+# *_certified.txt, *_digits.txt, 1500000/A_1500000.txt and
+# 1500000/Glaisher-Kinkelin_v6.py must not be ignored.

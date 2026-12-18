@@ -7,7 +7,7 @@
 
 Использование (все ресурсы подбираются автоматически):
     python glaisher_kinkelin_v7.py 100000
-    python glaisher_kinkelin_v7.py 1100000 --out-prefix A_1100000
+    python glaisher_kinkelin_v7.py 1500000 --out-prefix A_1500000
     python glaisher_kinkelin_v7.py --self-test
 
 Необязательные переопределения авто-режима:
@@ -26,7 +26,7 @@ v7 сохраняет математику и вычислительное яд�
 
 Проверка без python-flint:
     python verification/verify_certificate.py \
-        --cert A_1100000_certified.txt --digits-file A_1100000_digits.txt \
+        --cert A_1500000_certified.txt --digits-file A_1500000_digits.txt \
         --sha256-manifest SHA256SUMS.txt
 
 =============================== МАТЕМАТИКА ===================================
