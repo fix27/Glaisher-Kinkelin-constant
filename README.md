@@ -1,5 +1,7 @@
 # Постоянная Глейшера–Кинкелина: 1 500 000 десятичных знаков
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25405080.svg)](https://doi.org/10.5281/zenodo.25405080)
+
 Постоянная Глейшера–Кинкелина задаётся формулой
 
 $$
@@ -31,6 +33,8 @@ $$
 | Генератор с раздельными файлами | [`glaisher_kinkelin_v7.py`](glaisher_kinkelin_v7.py) |
 | Lean-пакет шага сертификации | [`lean/`](lean/README.md) |
 | Статья | [`paper/main-1500000.tex`](paper/main-1500000.tex), [`result_gk_1500000.pdf`](result_gk_1500000.pdf) |
+| Архив Zenodo (DOI) | [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080) |
+| Concept DOI (все версии) | [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079) |
 | История версий | [`CHANGELOG.md`](CHANGELOG.md) |
 | Хеши канонических файлов | [`SHA256SUMS.txt`](SHA256SUMS.txt) |
 
@@ -172,16 +176,22 @@ dyadic-границ `certified_digits_sound`, локальная оценка ф
   хешами; не заменяет канонический файл цифр.
 - `A_1500000_digit_counts.md` — статистика частот по каноническому файлу
   цифр и проверки хешей.
-- `A_1100000_certified.txt`, `A_1100000_digits.txt`,
-  `A_1100000_digit_counts.md` и каталоги `1100000/`, `1100000v2/` —
-  предыдущий результат и его архив; сохранены без изменений.
+- Каталоги `1100000/` и `1100000v2/` — архив предыдущего результата
+  (1 100 000 знаков); его корневые канонические файлы
+  `A_1100000_certified.txt`, `A_1100000_digits.txt` и
+  `A_1100000_digit_counts.md` удалены при чистке репозитория. Первые
+  1 100 000 цифр текущего результата по-прежнему совпадают с прежним
+  сертифицированным префиксом (это проверялось до удаления).
 - `.gitattributes` фиксирует LF для канонических текстов (включая
   сертификаты, цифры, Python, Markdown, Lean и JSON); `.gitignore`
   ограничен Python/временными файлами и не скрывает опубликованные
   артефакты.
-- `CITATION.cff` и `.zenodo.json` подготовлены без DOI: архивного DOI у
-  этого репозитория пока нет, выдумывать его нельзя. При публикации на
-  Zenodo DOI нужно добавить после реального назначения.
+- `CITATION.cff` и `.zenodo.json` содержат архивный DOI версии
+  `10.5281/zenodo.25405080` и concept DOI `10.5281/zenodo.25405079`.
+  Версия опубликована на Zenodo из GitHub-релиза `v1500000-zenodo`;
+  артефакты совпадают с `v1500000`. Архивный снимок соответствует
+  коммиту `d7626e0` (тег `v1500000`); более поздние Lean-коммиты в него
+  не входят.
 
 ## Зависимости и ограничения
 
@@ -224,8 +234,8 @@ budgets, the decimal-cell isolation lemma, the main certification theorem
 `certification_implies_correct_digits`, and the dyadic bridge
 `certified_digits_sound`. The analytic Borwein/Cauchy tail estimate and the
 Chebyshev identity remain unformalized, and the concrete 1,500,000-digit
-certificate is not checked by the Lean kernel. Citation
-metadata (`CITATION.cff`, `.zenodo.json`) intentionally contains no DOI
-because none has been assigned. License: MIT.
+certificate is not checked by the Lean kernel. The archival version DOI is
+10.5281/zenodo.25405080 (concept DOI 10.5281/zenodo.25405079); it archives
+release `v1500000-zenodo` at commit `d7626e0`. License: MIT.
 
 </details>

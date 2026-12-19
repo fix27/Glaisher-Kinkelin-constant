@@ -18,6 +18,11 @@ numeric release versions matching the certified digit count
 - `lean/GlaisherKinkelin.lean`: umbrella module and real-valued bridge
   `certified_digits_sound` from exact dyadic certificate floors to the
   certification theorem.
+- Zenodo archival DOI for release `v1500000-zenodo` (commit `d7626e0`):
+  version DOI [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080),
+  concept DOI [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079),
+  record <https://zenodo.org/records/25405080>. `CITATION.cff`,
+  `.zenodo.json`, `README.md`, and `RELEASE_v1500000.md` updated.
 
 ### Changed
 
@@ -67,8 +72,8 @@ numeric release versions matching the certified digit count
   1,500,000-digit canonical values, prefix agreement with the 1,100,000-digit
   file, byte-identical split of the legacy combined output, converter
   success/failure cases, and preview generation.
-- `.zenodo.json` and `CITATION.cff` now describe the 1,500,000-digit release
-  and still contain no DOI (none has been assigned).
+- `.zenodo.json` and `CITATION.cff` now describe the 1,500,000-digit release;
+  the archival DOI was added afterwards (see `[Unreleased]`).
 - `PROOF.md` now names both archived `glaisher_v6` runs (`1100000v2/` and
   `1500000/`).
 - `lean/README.md`, `lean/OPEN_ITEMS.md`, and
@@ -101,8 +106,8 @@ numeric release versions matching the certified digit count
 - Lean package compilation and concrete 1,500,000-digit formalization:
   **NOT_RUN** (targets the earlier 1,100,000-digit certificate).
 - Overall release status: **INCOMPLETE**, not `PASS`.
-- Archival DOI: **not assigned**; no Zenodo upload was performed and no DOI
-  is invented.
+- Archival DOI: **10.5281/zenodo.25405080** (version), **10.5281/zenodo.25405079**
+  (concept); assigned on 2026-12-19 via GitHub release `v1500000-zenodo`.
 
 ## Earlier results
 

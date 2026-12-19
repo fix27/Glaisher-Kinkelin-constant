@@ -8,7 +8,9 @@ computation, **not** a world-record or priority claim.
 
 - Repository: <https://github.com/fix27/Glaisher-Kinkelin-constant>
 - Version / tag: `1500000` / `v1500000`
-- DOI: **not assigned** (no Zenodo upload was performed; none is invented)
+- Version DOI: [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080)
+- Concept DOI (all versions): [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079)
+- Zenodo record: <https://zenodo.org/records/25405080> (archived from GitHub release `v1500000-zenodo`, commit `d7626e0`; later Lean commits are not in this snapshot)
 - License: MIT, see `LICENSE`
 - Paper: `paper/main-1500000.tex`; compiled PDF `result_gk_1500000.pdf`
 - Canonical artifacts: `A_1500000_certified.txt`, `A_1500000_digits.txt`
@@ -78,7 +80,7 @@ than an unconditional proof.
 | full independent Arb re-audit of the 1,500,000-digit run | **NOT_RUN** |
 | full v7 production recomputation of 1,500,000 digits | **NOT_RUN** |
 | Lean package compilation / 1,500,000-digit concrete formalization | **NOT_RUN** (package targets the earlier 1,100,000-digit certificate) |
-| Zenodo DOI | **not assigned** |
+| Zenodo DOI | **10.5281/zenodo.25405080** (version), **10.5281/zenodo.25405079** (concept); record published 2026-12-19 |
 
 Normality of $A$ in base 10 remains open; digit statistics are descriptive
 consistency checks only.

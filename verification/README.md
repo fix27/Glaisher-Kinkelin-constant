@@ -20,18 +20,10 @@ python verification/verify_certificate.py \
 digits: OK`, совпадение `sha256_digits`, `OEIS A074962 prefix: OK (109 digits)`
 и `MATCH` для SHA-256 обоих файлов; код возврата 0.
 
-Предыдущий канонический результат на 1 100 000 знаков проверяется той же
-командой:
-
-```bash
-python verification/verify_certificate.py \
-    --cert A_1100000_certified.txt \
-    --digits-file A_1100000_digits.txt \
-    --sha256-manifest SHA256SUMS.txt
-```
-
-Ожидается `OK: 1100000 digits interval-consistent with certificate`, строка
-`width: 1.769595 x 10^-1100011 (11 guard digits)` и `MATCH` для обоих файлов.
+Корневые канонические файлы предыдущего результата на 1 100 000 знаков
+удалены при чистке репозитория; архивные каталоги `1100000/` и `1100000v2/`
+сохранены. Если восстановить `A_1100000_certified.txt` и
+`A_1100000_digits.txt` из истории Git, они проверяются той же командой.
 
 Без `--sha256-manifest`/`--sha256` проверка всё равно выполняется, но хеши
 печатаются как `computed, UNVERIFIED`: без внешнего доверенного ориентира
@@ -39,8 +31,9 @@ python verification/verify_certificate.py \
 
 ## Формат сертификата
 
-`A_1500000_certified.txt` (и исторический `A_1100000_certified.txt`) —
-ASCII/LF-файл из строк `# key=value` (формат `glaisher_certificate_v1`).
+`A_1500000_certified.txt` (и исторический `A_1100000_certified.txt`, если он
+восстановлен из истории) — ASCII/LF-файл из строк `# key=value` (формат
+`glaisher_certificate_v1`).
 Границы интервала заданы точными dyadic-рациональными числами:
 
 ```text
