@@ -4,8 +4,9 @@
 # certificates, digits files, Python sources and documentation to CRLF;
 # byte counts and SHA-256 values in SHA256SUMS.txt then no longer match.
 # Keep new canonical artefacts LF.  Historical combined v6 files
-# (A_1100000.txt, 1100000/, 1100000v2/) are preserved as committed; the
-# canonical split files are A_1100000_certified.txt and A_1100000_digits.txt.
+# (A_1100000.txt, 1100000/, 1100000v2/, 1500000/A_1500000.txt) are preserved
+# as committed; the canonical split files are A_*_certified.txt and
+# A_*_digits.txt.
 
 * text=auto eol=lf
 
@@ -16,9 +17,11 @@
 *.toml text eol=lf
 *.lean text eol=lf
 *.cff  text eol=lf
+*.tex  text eol=lf
 *.yml  text eol=lf
 *.sh   text eol=lf
 *.ps1  text eol=lf
 
 # Binary caches, if ever created locally, are never line-ending converted.
 *.pkl  binary
+*.pdf  binary

@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framesep=3pt,
+  rulecolor=\color{gray!50},
+  backgroundcolor=\color{gray!5}
+}
+
+\newcommand{\Gk}{A}
+\newcommand{\Alo}{A_{\mathrm{lo}}}
+\newcommand{\Ahi}{A_{\mathrm{hi}}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+
+\title{One million five hundred thousand decimal digits\\
+of the Glaisher--Kinkelin constant:\\
+an interval certificate, its audit limits, and digit statistics}
+
+\author{Konstantin N. Pozdnyakov\\
+\small Surgut, Khanty--Mansi Autonomous Okrug -- Yugra, Russia\\
+\small \texttt{fix@inbox.ru}}
+
+\date{18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We document an interval certificate for the first $1{,}500{,}000$ decimal
+digits after the decimal point of the Glaisher--Kinkelin constant
+$\Gk=\exp((\gamma+\ln 2\pi)/12-\zeta'(2)/(2\pi^2))$ (OEIS A074962). The
+archived computation \texttt{glaisher\_v6} evaluates Borwein's formula for
+$\eta'(2)$ with $n=1{,}959{,}388$ terms at a working precision of
+$4{,}983{,}265$ bits, using Chebyshev fast doubling for $d_n=T_n(3)$,
+prime-indexed fixed-point coefficients, and Arb interval assembly. The
+canonical certificate stores exact dyadic endpoints $\Alo<\Ahi$ at scale
+$S=4{,}982{,}958$ such that
+$\floor{10^{1{,}500{,}000}\Alo}=\floor{10^{1{,}500{,}000}\Ahi}$ equals the
+separate digit string; the interval width is
+$1.669535\times10^{-1{,}500{,}011}$, about 11 guard digits. A
+pure-standard-library checker validates the format, metadata consistency,
+the floor identity, the width, the internal SHA-256 digest, a 109-digit OEIS
+prefix, and the first $1{,}100{,}000$ digits against an earlier canonical
+artifact. This is a consistency check of the serialized interval and files,
+not an independent Arb re-audit: the full independent Arb re-audit is
+\textsc{not\_run}, and the overall verification status remains
+\textsc{incomplete}, not \textsc{pass}. We also report descriptive digit
+frequencies and the limits of the Lean formalization sketch.
+\end{abstract}
+
+\section{Introduction}
+
+The Glaisher--Kinkelin constant is
+\begin{equation}
+\Gk=\exp\!\left(\frac{\gamma+\ln 2\pi}{12}-\frac{\zeta'(2)}{2\pi^2}\right)
+=1.282427129100622636875342568869791727767688927325\ldots,
+\label{eq:A}
+\end{equation}
+where $\gamma$ is Euler's constant and $\zeta$ is the Riemann zeta function;
+see OEIS A074962. This note records a certified interval computation of the
+first $1{,}500{,}000$ decimal digits of $\Gk$, extending the earlier
+$1{,}100{,}000$-digit result in this repository. It is a reproducibility and
+documentation record, not a priority claim.
+
+The release adds two canonical root artifacts,
+\path{A_1500000_certified.txt} and \path{A_1500000_digits.txt},
+split without altering the digits from the archived combined output
+\path{1500000/A_1500000.txt}. The conversion is performed by
+\path{scripts/split_v6_output.py}, which checks the ASCII/LF format, the
+digit count, the internal digest, and the converted pair before writing.
+The legacy producer \path{1500000/Glaisher-Kinkelin_v6.py} and the
+combined output remain tracked for provenance.
+
+\section{Method and error budget}
+
+Starting from
+\begin{equation}
+\zeta'(2)=2\eta'(2)-\frac{\pi^2}{6}\ln 2,
+\qquad
+\eta(s)=(1-2^{1-s})\zeta(s),
+\end{equation}
+Borwein's formula uses
+\begin{equation}
+u_0=1,\qquad
+u_k=u_{k-1}\frac{2(n+k-1)(n-k+1)}{k(2k-1)},\qquad
+d_n=\sum_{k=0}^{n}u_k=T_n(3),
+\end{equation}
+\begin{equation}
+w_m=\frac{\sum_{k=m}^{n}u_k}{d_n}=\frac{d_n-d_{m-1}}{d_n},
+\qquad
+\eta_n(s)=\sum_{m=1}^{n}\frac{(-1)^{m-1}w_m}{m^s},
+\qquad
+\gamma_n(s)=\eta(s)-\eta_n(s).
+\end{equation}
+Differentiating at $s=2$, the $m=1$ term vanishes because $\ln 1=0$, and
+\begin{equation}
+\eta'_n(2)=\sum_{m=2}^{n}\frac{(-1)^m w_m\ln m}{m^2}.
+\end{equation}
+The proof note \texttt{PROOF.md} derives from Borwein's remainder theorem and
+Cauchy's integral formula on $|s-2|=1/2$ the bound
+\begin{equation}
+|\gamma'_n(2)|\le 12e^{\pi/4}(3+\sqrt{8})^{-n}.
+\label{eq:tail}
+\end{equation}
+For $n=1{,}959{,}388$ this yields the recorded exponent
+$\texttt{tail\_exp2}=-4{,}982{,}927$, meaning the analytic remainder is at
+most $2^{-4{,}982{,}927}$.
+
+The fixed-point accumulation represents $w_m$ with scale $P=4{,}982{,}953$
+bits and working precision $4{,}983{,}265$ bits. Each rounding contributes
+less than $5/4$ in the scaled variable, giving
+\begin{equation}
+E_{\mathrm{fp}}<2\cdot2^{-P}\sum_{m\le n}\ln m
+\le 2\cdot2^{-P}n\ln n
+<2^{-(P-\operatorname{bitlen}(K))},
+\end{equation}
+where $K=\lceil 1.4\,n\,\operatorname{bitlen}(n)\rceil$. The recorded
+exponent is $\texttt{fixed\_exp2}=-4{,}982{,}927$. The combined analytic
+error indicator is
+$\texttt{zeta\_error\_exp2}=\max(\texttt{tail\_exp2},
+\texttt{fixed\_exp2})+2=-4{,}982{,}925$, where the factor $2$ comes from
+$\zeta'(2)=2\eta'(2)-\cdots$. All Arb operations---summation, subtraction,
+division, logarithm, and exponentiation---are performed with outward
+rounding, so the final ball encloses $\Gk$ provided Arb and the cited
+analytic bounds are correct. The runtime checks the radius invariant
+$\operatorname{rad}(W_m)\le 2^{-(P+4)}$ and performs the independent
+rounding-consistency check $W_1+1/d_n\ni 1$.
+
+\paragraph{Parameters of the archived run.}
+Table~\ref{tab:params} collects the metadata stored in the canonical
+certificate. The run used 12 processes with one FLINT thread per process
+and a 40 GiB memory budget; its recorded elapsed time is $106{,}937.504$~s
+(about $29.70$~h). The certificate header records the version as
+\texttt{glaisher\_v6} and the method as
+\texttt{Borwein-eta-prime / Chebyshev-fast-doubling /
+Arb-fixed-precision}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Digits after decimal point $D$ & $1{,}500{,}000$ \\
+Producer version & \texttt{glaisher\_v6} \\
+Terms $n$ & $1{,}959{,}388$ \\
+Required precision bits & $4{,}982{,}925$ \\
+Fixed-point scale $P$ & $4{,}982{,}953$ bits \\
+Working precision & $4{,}983{,}265$ bits \\
+Processes / FLINT threads & $12$ / $1$ \\
+Memory budget & $40$ GiB \\
+Elapsed time & $106{,}937.504$ s ($\approx 29.70$ h) \\
+\texttt{tail\_exp2} & $-4{,}982{,}927$ \\
+\texttt{fixed\_exp2} & $-4{,}982{,}927$ \\
+\texttt{zeta\_error\_exp2} & $-4{,}982{,}925$ \\
+Dyadic exponent of $\Alo,\Ahi$ & $-4{,}982{,}958$ ($S=4{,}982{,}958$) \\
+\bottomrule
+\end{tabular}
+\caption{Parameters recorded in \texttt{A\_1500000\_certified.txt}.}
+\label{tab:params}
+\end{table}
+
+\section{Certificate format and what is checked}
+
+A canonical pair consists of \texttt{A\_1500000\_certified.txt} (ASCII, LF)
+with lines \texttt{\# key=value} in schema
+\texttt{glaisher\_certificate\_v1}, and
+\texttt{A\_1500000\_digits.txt} containing one line
+\texttt{1.<D digits>} terminated by LF. The two dyadic endpoints are
+\begin{equation}
+\Alo=\texttt{A\_lo\_man16}\cdot 2^{\texttt{A\_lo\_exp2}},
+\qquad
+\Ahi=\texttt{A\_hi\_man16}\cdot 2^{\texttt{A\_hi\_exp2}}.
+\end{equation}
+In this certificate both exponents equal $S=-4{,}982{,}958$, so
+\begin{equation}
+\Ahi-\Alo=1{,}116{,}167{,}692\cdot2^{-4{,}982{,}958}
+=1.669535\ldots\times10^{-1{,}500{,}011}.
+\label{eq:width}
+\end{equation}
+The digit digest is
+\begin{lstlisting}
+c3c4012837ea049302cbc6491f35c49ec97778bae03918c153534c4d1f6e83ef
+\end{lstlisting}
+which is the SHA-256 of the string \texttt{1.} followed by the
+$1{,}500{,}000$ digits, without the trailing LF.
+
+The checker \texttt{verification/verify\_certificate.py} uses only the Python
+standard library and exact integers. It verifies that both files are strict
+ASCII/LF without BOM, CR or NUL; that all required metadata keys are present
+once; that
+\begin{equation}
+\texttt{bits}\ge\lceil D\log_2 10\rceil+32,\quad
+P\ge\texttt{bits},\quad
+\texttt{work\_prec}>P,
+\end{equation}
+\begin{align*}
+&\texttt{tail\_exp2}\le-(\texttt{bits}+2),\qquad
+\texttt{fixed\_exp2}\le-(\texttt{bits}+2),\\
+&\texttt{zeta\_error\_exp2}=\max(\texttt{tail\_exp2},
+\texttt{fixed\_exp2})+2\le-\texttt{bits};
+\end{align*}
+that $0<\Alo<\Ahi$; that
+\begin{equation}
+\floor{10^{D}\Alo}=\floor{10^{D}\Ahi}=\floor{10^{D}\Gk}
+\label{eq:floor}
+\end{equation}
+equals the integer in the digits file; that the interval width satisfies
+$(\Ahi-\Alo)10^{D}<1$; that \texttt{sha256\_digits} matches; that the
+available prefix agrees with 109 digits of OEIS A074962; and that optional
+pinned SHA-256 values or the manifest \texttt{SHA256SUMS.txt} match. For
+this pair it reports
+\begin{lstlisting}
+OK: 1500000 digits interval-consistent with certificate
+version: glaisher_v6
+width: 1.669535 x 10^-1500011 (11 guard digits)
+OEIS A074962 prefix: OK (109 digits)
+\end{lstlisting}
+and \texttt{MATCH} for the certificate and digits hashes when the manifest is
+supplied. The test suite additionally checks that the first $1{,}100{,}000$
+digits agree byte-for-byte with the earlier canonical digit file and that
+splitting the legacy combined output reproduces both canonical files.
+
+\paragraph{Limits of the check.}
+Equation~\eqref{eq:floor} proves the digits only if
+$\Alo\le\Gk\le\Ahi$ is known. That inclusion is the content of the
+analytic bounds and the outward-rounded Arb run; the standard-library
+checker does not recompute Arb, and the archived v6 run did not retain
+intermediate node or block intervals that could be replayed. A hash without
+an independent trusted reference is only a fingerprint. We therefore record
+the serialized interval, file, digest and OEIS-prefix checks as \textsc{pass},
+the full independent Arb re-audit as \textsc{not\_run}, and the overall
+status as \textsc{incomplete}.
+
+\section{Provenance and hashes}
+
+Table~\ref{tab:files} lists the release artifacts. The legacy combined file
+and producer have SHA-256 hashes
+\begin{lstlisting}
+30a81f5e3ca4d388a984d6c2bf4326b9991605210064df3dc10ec55071284241  1500000/A_1500000.txt
+67332cbd2e8bf0a4a6dfa9c53705ac6d5f2c0a6492b43f6b164851232dc0bc63  1500000/Glaisher-Kinkelin_v6.py
+\end{lstlisting}
+The canonical files are deterministic outputs of
+\path{scripts/split_v6_output.py} applied to the combined file, and the
+test suite verifies that the split pair matches them byte-for-byte. The
+repository also contains \path{A_1500000_preview.txt} (first and last
+1000 digits with metadata and hashes) and
+\path{A_1500000_digit_counts.md} with exact digit statistics. The
+complete list of hashes is in \path{SHA256SUMS.txt}; it is regenerated
+last so that it can also cover documentation and scripts.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+File & Bytes & SHA-256 (prefix) \\
+\midrule
+\texttt{A\_1500000\_certified.txt} & $2{,}492{,}020$ & \texttt{80e4e87734f9b3c8\ldots} \\
+\texttt{A\_1500000\_digits.txt} & $1{,}500{,}003$ & \texttt{4c3df3f2f8aef3f9\ldots} \\
+\texttt{A\_1500000\_preview.txt} & $2{,}815$ & see \texttt{SHA256SUMS.txt} \\
+\texttt{1500000/A\_1500000.txt} & $3{,}991{,}984$ & \texttt{30a81f5e3ca4d388\ldots} \\
+\bottomrule
+\end{tabular}
+\caption{Canonical and legacy artifacts. Full hashes appear in the manifest
+and in the certificate.}
+\label{tab:files}
+\end{table}
+
+\section{Digit statistics}
+
+Table~\ref{tab:digits} gives exact counts of each decimal digit in the
+prefixes of lengths $10^1,\ldots,10^6$ and in the full $1{,}500{,}000$
+digits. Counts were computed by exact integer enumeration of the certified
+string, with no rounding or normalization. For the full prefix the
+Pearson statistic is $\chi^2=9.7427$ on 9 degrees of freedom (upper-tail
+$p=0.3717$); the largest positive deviation is $+601$ for digit 8 and the
+largest negative deviation is $-580$ for digit 9. The empirical entropy is
+$3.321923410398\ldots$ bits, compared with $\log_2 10=3.321928094887\ldots$
+bits. These are descriptive consistency checks for a finite prefix. They
+neither prove nor disprove normality of $\Gk$ in base 10, which remains
+open.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$d$ & $10^1$ & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$ & $1{,}500{,}000$ \\
+\midrule
+0 & 0 & 11 & 96 & 999 & 9890 & 100068 & 150355 \\
+1 & 2 & 9 & 102 & 1033 & 9928 & 99727 & 149816 \\
+2 & 4 & 16 & 93 & 992 & 9977 & 99636 & 149602 \\
+3 & 0 & 8 & 100 & 1016 & 10055 & 99899 & 149873 \\
+4 & 1 & 8 & 99 & 955 & 10043 & 100596 & 150161 \\
+5 & 0 & 5 & 94 & 979 & 10034 & 100077 & 149992 \\
+6 & 0 & 12 & 96 & 988 & 10121 & 100112 & 150530 \\
+7 & 1 & 12 & 114 & 1067 & 9998 & 99797 & 149650 \\
+8 & 1 & 11 & 108 & 1031 & 9999 & 100268 & 150601 \\
+9 & 1 & 8 & 98 & 940 & 9955 & 99820 & 149420 \\
+\midrule
+sum & 10 & 100 & 1000 & 10000 & 100000 & 1000000 & 1500000 \\
+\bottomrule
+\end{tabular}
+\caption{Digit counts in prefixes of \texttt{A\_1500000\_digits.txt}.}
+\label{tab:digits}
+\end{table}
+
+The first 100 and last 100 digits are reproduced in
+\texttt{A\_1500000\_preview.txt}; line breaks there are for readability
+only. The canonical digit string is the separate one-line file.
+
+\section{Reproducibility}
+
+The standard-library checks and tests run from the repository root:
+\begin{lstlisting}
+python verification/verify_certificate.py \
+    --cert A_1500000_certified.txt \
+    --digits-file A_1500000_digits.txt \
+    --sha256-manifest SHA256SUMS.txt
+python verification/test_certificate.py
+python scripts/split_v6_output.py \
+    --input 1500000/A_1500000.txt --prefix A_1500000 --out-dir .
+python scripts/make_preview.py \
+    --cert A_1500000_certified.txt \
+    --digits-file A_1500000_digits.txt \
+    --out A_1500000_preview.txt --count 1000
+\end{lstlisting}
+The producer \texttt{glaisher\_kinkelin\_v7.py} keeps the v6 mathematics and
+writes split files directly:
+\begin{lstlisting}
+python glaisher_kinkelin_v7.py --self-test
+python glaisher_kinkelin_v7.py 1500000 --out-prefix A_1500000
+\end{lstlisting}
+It requires Python 3.11+ and \texttt{python-flint}~0.9.x
+(\texttt{flint}); \texttt{psutil} is optional. For the recorded run, 12
+processes, one FLINT thread per process, a 40 GiB memory budget, and about
+29.7 hours were used. Resource counts and runtime will differ on other
+machines. The self-test passed in the release environment (Python 3.15.2,
+\texttt{python-flint}~0.9.0), covering $d_n$, the sieve, helper functions,
+$T_p$ coefficients, the error budget, digits against OEIS and
+\texttt{arb.const\_glaisher}, blocks, and processes. Re-running the full
+$1{,}500{,}000$-digit production computation is expensive and is not part of
+the release checks.
+
+\section{Formalization status and limitations}
+
+The Lean~4/Mathlib directory \texttt{lean/} contains a generic lemma that a
+dyadic interval whose endpoints have equal floors after multiplication by
+$10^{D}$ cannot cross a decimal cell, together with a related natural-number
+cell lemma. It does not formalize the analytic Borwein and Cauchy bounds,
+the correctness of Arb or CPython, or any concrete million-digit integer
+computation. The package was not compiled for this release; its concrete
+target remains the earlier $1{,}100{,}000$-digit certificate
+($S=3{,}654{,}186$), and the current $1{,}500{,}000$-digit certificate
+($S=4{,}982{,}958$) is not covered. Open items are listed in
+\texttt{lean/OPEN\_ITEMS.md}.
+
+The inclusion $\Alo\le\Gk\le\Ahi$ is conditional on Arb's correctness, the
+cited theorems, the analytic bounds in \texttt{PROOF.md}, and the runtime
+invariants verified by the producer. This is not a proof-assistant
+verification. The archival version DOI is \texttt{10.5281/zenodo.25405080}
+(concept DOI \texttt{10.5281/zenodo.25405079}); the Zenodo record archives
+release \texttt{v1500000-zenodo} at commit \texttt{d7626e0}. Normality,
+irrationality and related Diophantine questions are outside the scope of this
+note.
+
+\section*{Data and code availability}
+
+\begin{sloppypar}
+Repository: \url{https://github.com/fix27/Glaisher-Kinkelin-constant}, tag
+\texttt{v1500000}. Archival version DOI:
+\href{https://doi.org/10.5281/zenodo.25405080}{10.5281/zenodo.25405080}
+(concept DOI \texttt{10.5281/zenodo.25405079}); Zenodo record
+\url{https://zenodo.org/records/25405080}. Canonical files and SHA-256 hashes:
+\end{sloppypar}
+\begin{lstlisting}
+80e4e87734f9b3c837e8044c200c2dbf7c10f46be383aefe956237e6791332d4  A_1500000_certified.txt
+4c3df3f2f8aef3f9342c4c99640d5c58f1482658f732844fb9106df8748ec992  A_1500000_digits.txt
+\end{lstlisting}
+License: MIT. The author declares no competing interests.
+
+\end{document}

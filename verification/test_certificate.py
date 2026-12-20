@@ -13,6 +13,8 @@ _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 import certificate  # noqa: E402
 from certificate import (  # noqa: E402
@@ -21,8 +23,10 @@ from certificate import (  # noqa: E402
     parse_certificate,
     parse_sha256_manifest,
     required_bits,
+    sha256_file,
     verify,
 )
+from scripts import make_preview, split_v6_output  # noqa: E402
 
 
 def _certificate_text(fields: dict[str, str]) -> bytes:
@@ -97,6 +101,32 @@ def make_small_case(directory: Path, digits: int = 10) -> tuple[Path, Path, dict
     cert_path.write_bytes(_certificate_text(fields))
     digits_path.write_bytes((body + "\n").encode("ascii"))
     return cert_path, digits_path, fields
+
+
+def _v6_text(fields: dict[str, str]) -> bytes:
+    """Build a combined glaisher_v6 result from canonical field values."""
+    digits = int(fields["digits_after_decimal"])
+    lines = [
+        "A = 1." + KNOWN_PREFIX[:digits],
+        f"# digits_after_decimal={digits}",
+        f"# version={fields['version']}",
+        f"# method={fields['method']}",
+        f"# bits={fields['bits']} P={fields['P']} n={fields['n']} "
+        f"work_prec={fields['work_prec']}",
+        f"# workers={fields['workers']} "
+        f"flint_threads_per_process={fields['flint_threads_per_process']} "
+        f"memory_budget_gib={fields['memory_budget_gib']}",
+        f"# elapsed_seconds={fields['elapsed_seconds']}",
+        f"# A_lo_man16={fields['A_lo_man16']}",
+        f"# A_lo_exp2={fields['A_lo_exp2']}",
+        f"# A_hi_man16={fields['A_hi_man16']}",
+        f"# A_hi_exp2={fields['A_hi_exp2']}",
+        f"# tail_exp2={fields['tail_exp2']}",
+        f"# fixed_exp2={fields['fixed_exp2']}",
+        f"# zeta_error_exp2={fields['zeta_error_exp2']}",
+        f"# sha256_digits={fields['sha256_digits']}",
+    ]
+    return ("\n".join(lines) + "\n").encode("ascii")
 
 
 class CertificateTests(unittest.TestCase):
@@ -212,6 +242,83 @@ class CertificateTests(unittest.TestCase):
             report["sha256_digits"],
             "1c70c26183f2075fd276e1fb215071cfef7d874d5cd44355c3410c83a3ca962d",
         )
+
+    def test_canonical_1500000_artifact_if_present(self) -> None:
+        cert_path = _ROOT / "A_1500000_certified.txt"
+        digits_path = _ROOT / "A_1500000_digits.txt"
+        if not cert_path.is_file() or not digits_path.is_file():
+            self.skipTest("canonical 1,500,000-digit artifact is not present")
+        report = verify(cert_path, digits_path)
+        self.assertEqual(report["digits"], 1_500_000)
+        self.assertEqual(report["scale_bits"], 4_982_958)
+        self.assertEqual(report["guard_digits"], 11)
+        self.assertEqual(
+            report["sha256_digits"],
+            "c3c4012837ea049302cbc6491f35c49ec97778bae03918c153534c4d1f6e83ef",
+        )
+
+    def test_1500000_prefix_matches_1100000_if_present(self) -> None:
+        digits_15 = _ROOT / "A_1500000_digits.txt"
+        digits_11 = _ROOT / "A_1100000_digits.txt"
+        if not digits_15.is_file() or not digits_11.is_file():
+            self.skipTest("canonical digit files are not present")
+        body_15 = digits_15.read_text(encoding="ascii").rstrip("\n")
+        body_11 = digits_11.read_text(encoding="ascii").rstrip("\n")
+        self.assertEqual(len(body_15), 2 + 1_500_000)
+        self.assertEqual(len(body_11), 2 + 1_100_000)
+        self.assertEqual(body_15[: len(body_11)], body_11)
+
+    def test_1500000_legacy_split_matches_canonical_if_present(self) -> None:
+        legacy = _ROOT / "1500000" / "A_1500000.txt"
+        cert_path = _ROOT / "A_1500000_certified.txt"
+        digits_path = _ROOT / "A_1500000_digits.txt"
+        if not (legacy.is_file() and cert_path.is_file() and digits_path.is_file()):
+            self.skipTest("1,500,000-digit artifacts are not present")
+        self.assertEqual(
+            sha256_file(legacy),
+            "30a81f5e3ca4d388a984d6c2bf4326b9991605210064df3dc10ec55071284241",
+        )
+        cert_bytes, digits_bytes, report = split_v6_output.split_v6_bytes(
+            legacy.read_bytes(), str(legacy)
+        )
+        self.assertEqual(cert_bytes, cert_path.read_bytes())
+        self.assertEqual(digits_bytes, digits_path.read_bytes())
+        self.assertEqual(report["digits"], 1_500_000)
+        self.assertEqual(report["guard_digits"], 11)
+
+    def test_split_v6_matches_canonical_small_case(self) -> None:
+        cert_path, digits_path, fields = make_small_case(self.tmp)
+        cert_bytes, digits_bytes, report = split_v6_output.split_v6_bytes(
+            _v6_text(fields), "small v6"
+        )
+        self.assertEqual(cert_bytes, cert_path.read_bytes())
+        self.assertEqual(digits_bytes, digits_path.read_bytes())
+        self.assertEqual(report["digits"], 10)
+        self.assertEqual(report["guard_digits"], 2)
+
+    def test_split_v6_rejects_bad_digest(self) -> None:
+        _, _, fields = make_small_case(self.tmp)
+        original = fields["sha256_digits"].encode("ascii")
+        bad = _v6_text(fields).replace(original, b"0" * 64)
+        with self.assertRaisesRegex(split_v6_output.SplitError, "sha256_digits mismatch"):
+            split_v6_output.split_v6_bytes(bad, "bad digest")
+
+    def test_split_v6_rejects_crlf(self) -> None:
+        _, _, fields = make_small_case(self.tmp)
+        bad = _v6_text(fields).replace(b"\n", b"\r\n")
+        with self.assertRaisesRegex(split_v6_output.SplitError, "CR bytes"):
+            split_v6_output.split_v6_bytes(bad, "crlf")
+
+    def test_make_preview_contains_edges_and_metadata(self) -> None:
+        cert_path, digits_path, _ = make_small_case(self.tmp)
+        preview = make_preview.make_preview_text(cert_path, digits_path, count=5)
+        self.assertIn("digits_after_decimal=10", preview)
+        self.assertIn("preview_count=5", preview)
+        self.assertIn("FIRST 5 DIGITS", preview)
+        self.assertIn("LAST 5 DIGITS", preview)
+        self.assertIn(KNOWN_PREFIX[:5], preview)
+        self.assertIn(KNOWN_PREFIX[5:10], preview)
+        self.assertTrue(preview.endswith("\n"))
 
 
 if __name__ == "__main__":
