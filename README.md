@@ -1,4 +1,4 @@
-# Постоянная Глейшера–Кинкелина: 1 500 000 десятичных знаков
+# Постоянная Глейшера–Кинкелина: 2 000 000 десятичных знаков
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25405080.svg)](https://doi.org/10.5281/zenodo.25405080)
 
@@ -10,7 +10,7 @@ A=\exp\!\left(\frac{\gamma+\ln 2\pi}{12}-\frac{\zeta'(2)}{2\pi^2}\right)
 $$
 
 ([OEIS A074962](https://oeis.org/A074962)). В репозитории лежит
-интервальный сертификат первых **1 500 000** знаков после запятой,
+интервальный сертификат первых **2 000 000** знаков после запятой,
 вычисленных по формуле Борвейна для $\eta'(2)$ с доказанными оценками
 остатка и ошибки фиксированной точки.
 
@@ -18,45 +18,58 @@ $$
 (Konstantin N. Pozdnyakov), Сургут, ХМАО — Югра, Россия,
 [fix@inbox.ru](mailto:fix@inbox.ru).
 
-## Текущий результат: 1 500 000 знаков
+## Текущий результат: 2 000 000 знаков
 
 | Артефакт | Файл |
 |---|---|
-| Сертификат (`glaisher_certificate_v1`) | [`A_1500000_certified.txt`](A_1500000_certified.txt) |
-| Цифры, одной строкой | [`A_1500000_digits.txt`](A_1500000_digits.txt) |
-| Превью: первые/последние 1000 цифр | [`A_1500000_preview.txt`](A_1500000_preview.txt) |
-| Частоты цифр и происхождение | [`A_1500000_digit_counts.md`](A_1500000_digit_counts.md) |
+| Сертификат (`glaisher_certificate_v1`) | [`A_2000000_certified.txt`](A_2000000_certified.txt) |
+| Цифры, одной строкой | [`A_2000000_digits.txt`](A_2000000_digits.txt) |
+| Превью: первые/последние 1000 цифр | [`A_2000000_preview.txt`](A_2000000_preview.txt) |
+| Частоты цифр и происхождение | [`A_2000000_digit_counts.md`](A_2000000_digit_counts.md) |
 | Доказательная схема | [`PROOF.md`](PROOF.md) |
 | Проверка без `python-flint` | [`verification/`](verification/README.md) |
-| Конвертер объединённого v6-вывода | [`scripts/split_v6_output.py`](scripts/split_v6_output.py) |
 | Генератор превью | [`scripts/make_preview.py`](scripts/make_preview.py) |
+| Конвертер объединённого v6-вывода (для 1.5M) | [`scripts/split_v6_output.py`](scripts/split_v6_output.py) |
 | Генератор с раздельными файлами | [`glaisher_kinkelin_v7.py`](glaisher_kinkelin_v7.py) |
+| Архивный каталог запуска 2M | [`2000000/`](2000000/) |
+| Предыдущий результат 1.5M | [`A_1500000_certified.txt`](A_1500000_certified.txt), [`A_1500000_digits.txt`](A_1500000_digits.txt), [`RELEASE_v1500000.md`](RELEASE_v1500000.md) |
 | Lean-пакет шага сертификации | [`lean/`](lean/README.md) |
-| Статья | [`paper/main-1500000.tex`](paper/main-1500000.tex), [`result_gk_1500000.pdf`](result_gk_1500000.pdf) |
-| Архив Zenodo (DOI) | [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080) |
+| Статья | [`paper/main-2000000.tex`](paper/main-2000000.tex), [`result_gk_2000000.pdf`](result_gk_2000000.pdf) |
+| Архив Zenodo предыдущей версии (DOI) | [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080) |
 | Concept DOI (все версии) | [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079) |
 | История версий | [`CHANGELOG.md`](CHANGELOG.md) |
 | Хеши канонических файлов | [`SHA256SUMS.txt`](SHA256SUMS.txt) |
 
-Канонический результат получен `glaisher_v6` (архивный запуск
-[`1500000/`](1500000/)) и разделён на сертификат и файл цифр скриптом
-[`scripts/split_v6_output.py`](scripts/split_v6_output.py): строка цифр
-перенесена без изменений, метаданные и точные dyadic-границы `A_lo`, `A_hi`
-записаны в формат `glaisher_certificate_v1`. Параметры запуска:
+Текущий результат получен напрямую `glaisher_v7` (архивный запуск
+[`2000000/`](2000000/)), который пишет раздельные сертификат
+`A_2000000_certified.txt` и файл цифр `A_2000000_digits.txt` (ASCII, LF).
+В корне и в `2000000/` лежат побайтово совпадающие копии канонической пары.
+Параметры запуска:
 
 | Параметр | Значение |
 |---|---|
-| $D$ (знаков после запятой) | 1 500 000 |
-| Версия вычислителя | `glaisher_v6` |
+| $D$ (знаков после запятой) | 2 000 000 |
+| Версия вычислителя | `glaisher_v7` |
 | Процессов / потоков FLINT | 12 / 1 |
-| Бюджет RAM | 40 ГиБ |
-| Время | 106 937.504 с (≈29.70 ч) |
-| $n$ (членов формулы Борвейна) | 1 959 388 |
-| $P$ (масштаб фиксированной точки) | 4 982 953 бит |
-| `bits` / `work_prec` | 4 982 925 / 4 983 265 бит |
-| `tail_exp2` / `fixed_exp2` / `zeta_error_exp2` | −4 982 927 / −4 982 927 / −4 982 925 |
-| Показатель границ `A_lo`, `A_hi` | −4 982 958 (`S = 4 982 958`) |
-| Ширина интервала | $1.669535\times10^{-1500011}$ (≈11 запасных знаков) |
+| Бюджет RAM | 48 ГиБ |
+| Время | 205 286.531 с (≈57.02 ч) |
+| $n$ (членов формулы Борвейна) | 2 612 512 |
+| $P$ (масштаб фиксированной точки) | 6 643 918 бит |
+| `bits` / `work_prec` | 6 643 889 / 6 644 291 бит |
+| `tail_exp2` / `fixed_exp2` / `zeta_error_exp2` | −6 643 891 / −6 643 891 / −6 643 889 |
+| Показатель границ `A_lo`, `A_hi` | −6 643 921 (`S = 6 643 921`) |
+| Ширина интервала | $1.725351\times10^{-2000011}$ (≈11 запасных знаков) |
+
+Предыдущий результат на 1 500 000 знаков остаётся в корне
+([`A_1500000_certified.txt`](A_1500000_certified.txt),
+[`A_1500000_digits.txt`](A_1500000_digits.txt),
+[`RELEASE_v1500000.md`](RELEASE_v1500000.md)). Он был получен `glaisher_v6`
+в архивном запуске [`1500000/`](1500000/) (12 процессов, 40 ГиБ, 106 937.504 с,
+$n=1{,}959{,}388$, $P=4{,}982{,}953$ бит, ширина
+$1.669535\times10^{-1500011}$) и разделён скриптом
+[`scripts/split_v6_output.py`](scripts/split_v6_output.py) без изменения
+цифр. Первые 1 500 000 цифр текущего результата побайтово совпадают с этим
+каноническим файлом.
 
 ## Сертификат и проверка
 
@@ -83,41 +96,45 @@ $$
 
 ```bash
 python verification/verify_certificate.py \
-    --cert A_1500000_certified.txt \
-    --digits-file A_1500000_digits.txt \
+    --cert A_2000000_certified.txt \
+    --digits-file A_2000000_digits.txt \
     --sha256-manifest SHA256SUMS.txt
 ```
 
-Ожидается `OK: 1500000 digits interval-consistent with certificate`, строка
-`width: 1.669535 x 10^-1500011 (11 guard digits)`, совпадение
+Ожидается `OK: 2000000 digits interval-consistent with certificate`, строка
+`width: 1.725351 x 10^-2000011 (11 guard digits)`, совпадение
 `sha256_digits`, `OEIS A074962 prefix: OK (109 digits)` и `MATCH` для обоих
 файлов. Подробности формата и ограничений — в
 [`verification/README.md`](verification/README.md).
 
-Пересобрать канонические файлы из архивного объединённого результата и
-превью можно так:
+Пересобрать превью текущего результата можно так:
 
 ```bash
-python scripts/split_v6_output.py \
-    --input 1500000/A_1500000.txt --prefix A_1500000 --out-dir .
 python scripts/make_preview.py \
-    --cert A_1500000_certified.txt \
-    --digits-file A_1500000_digits.txt \
-    --out A_1500000_preview.txt --count 1000
+    --cert A_2000000_certified.txt \
+    --digits-file A_2000000_digits.txt \
+    --out A_2000000_preview.txt --count 1000
 ```
 
 ## Статус проверки
 
-- Проверка сериализованного интервала, файла цифр, `sha256_digits`,
-  109-значного префикса OEIS и совпадения первых 1 100 000 цифр с
-  предыдущим каноническим файлом — **PASS**.
-- Независимый полный Arb-пересчёт/аудит — **NOT_RUN**: промежуточные
-  интервалы узлов/блоков в v6 не сохранялись, а проверка включения
+- Проверка сериализованного интервала, файла цифр, метаданных,
+  `sha256_digits`, 109-значного префикса OEIS и совпадения первых 1 500 000
+  цифр с каноническим `A_1500000_digits.txt` — **PASS**.
+- Планировщик v7 `make_plan(2_000_000)` воспроизводит записанные в
+  сертификате `bits`, `P`, `n`, `work_prec`, `tail_exp2` и `fixed_exp2`;
+  `tail_exponent(n−1)` ниже целевого порога. Это проверка согласованности
+  метаданных плана, а не независимый пересчёт интервала.
+- Независимый полный Arb-пересчёт/аудит — **NOT_RUN**: проверка включения
   $A_{\mathrm{lo}}\le A\le A_{\mathrm{hi}}$ требует повторного запуска
   вычислителя. Итоговый статус — **INCOMPLETE**, а не `PASS`.
 - `verification/verify_certificate.py` проверяет согласованность
   **сохранённого** интервала; он не доказывает, что этот интервал содержит
   $A$, и не заменяет `PROOF.md` или Arb-пересчёт.
+- `verification/test_certificate.py`: 18 тестов, 16 проходят, 2 исторических
+  теста пропущены (удалённые корневые файлы на 1 100 000 знаков). Добавлены
+  проверки канонической пары на 2 000 000 знаков и её префикса на 1 500 000
+  знаков.
 - `glaisher_kinkelin_v7.py` прошёл `python -m py_compile` и
   `python glaisher_kinkelin_v7.py --self-test` (Python 3.15.2,
   `python-flint` 0.9.0). Математика v7 совпадает с v6; изменён только формат
@@ -126,8 +143,9 @@ python scripts/make_preview.py \
   Lean `v4.36.0` / Mathlib `v4.36.0` (`lake build` проходит). Он содержит
   формальную спецификацию алгоритма Борвейна, доказанные оценки
   фиксированной точки и теорему сертификации цифр, но по-прежнему не
-  формализует аналитическую оценку хвоста Борвейна/Коши и не проверяет
-  конкретный сертификат на 1 500 000 знаков.
+  формализует аналитическую оценку хвоста Борвейна/Коши, не проверяет
+  конкретный сертификат на 2 000 000 знаков и оставляет аналитическую
+  оценку явной гипотезой `BorweinTailEstimate`.
 
 ## Воспроизведение
 
@@ -138,17 +156,18 @@ python scripts/make_preview.py \
 
 ```bash
 python glaisher_kinkelin_v7.py --self-test
-python glaisher_kinkelin_v7.py 1500000 --out-prefix A_1500000
+python glaisher_kinkelin_v7.py 2000000 --out-prefix A_2000000
 ```
 
 v7 пишет `<prefix>_certified.txt` и `<prefix>_digits.txt` (ASCII, LF)
-атомарно через `.tmp` + `os.replace`. Для 1 500 000 знаков архивный запуск
-v6 использовал 40 ГиБ бюджета RAM и около 29.7 часов; на другой машине
-время и число процессов будут другими. Старый объединённый формат
-`A = ...` от v6 сохранён в `1500000/A_1500000.txt` вместе со скриптом
-`1500000/Glaisher-Kinkelin_v6.py` как источник канонического разбиения;
-канонические файлы в корне получены из его метаданных и строки цифр без
-изменения вычисленных значений.
+атомарно через `.tmp` + `os.replace`. Записанный запуск на 2 000 000 знаков
+использовал 12 процессов, один поток FLINT на процесс, 48 ГиБ бюджета RAM и
+около 57.0 часов; на другой машине время и число процессов будут другими.
+Полный производственный пересчёт 2 000 000 знаков в рамках проверки релиза
+не запускался. Старый объединённый формат `A = ...` от v6 сохранён в
+`1500000/A_1500000.txt` вместе со скриптом
+`1500000/Glaisher-Kinkelin_v6.py` как источник канонического разбиения
+предыдущей версии.
 
 ## Доказательство и формализация
 
@@ -161,37 +180,42 @@ dyadic-границ `certified_digits_sound`, локальная оценка ф
 и глобальная суммовая оценка `fixed_point_error_bound`; общая лемма о
 десятичной ячейке сохранена в `GlaisherDecimalCell.lean`. Аналитическая
 оценка хвоста (`BorweinTailEstimate`) и тождество Чебышёва пока не
-формализованы, конкретные 1 500 000 знаков ядром Lean не проверяются.
+формализованы, конкретные 2 000 000 знаков ядром Lean не проверяются.
 Открытые пункты — в [`lean/OPEN_ITEMS.md`](lean/OPEN_ITEMS.md).
 
 ## Файлы и происхождение
 
-- `A_1500000_certified.txt`, `A_1500000_digits.txt` — канонические
-  раздельные артефакты (`_certified` + `_digits`).
+- `A_2000000_certified.txt`, `A_2000000_digits.txt` — канонические
+  раздельные артефакты текущего результата 2 000 000 знаков.
+- `2000000/` — архивный каталог запуска `glaisher_v7`: копии канонической
+  пары (побайтово совпадают с корневыми) и копия `glaisher_kinkelin_v7.py`
+  (отличается от корневого файла только примерами в docstring).
+- `A_2000000_preview.txt` — первые и последние 1000 цифр с метаданными и
+  хешами; не заменяет канонический файл цифр.
+- `A_2000000_digit_counts.md` — статистика частот по каноническому файлу
+  цифр и проверки хешей.
+- `A_1500000_certified.txt`, `A_1500000_digits.txt`,
+  `A_1500000_preview.txt`, `A_1500000_digit_counts.md` — сохранённые
+  канонические артефакты предыдущей версии 1 500 000 знаков.
 - `1500000/A_1500000.txt` и `1500000/Glaisher-Kinkelin_v6.py` — архивный
-  объединённый результат и исходник запуска; сохранены как происхождение.
+  объединённый результат и исходник запуска v6; сохранены как происхождение.
+- `1100000/` и `1100000v2/` — архивные каталоги результата на 1 100 000
+  знаков; его корневые канонические файлы удалены при чистке репозитория,
+  а первые 1 100 000 цифр текущего результата совпадают с прежним
+  сертифицированным префиксом (через `A_1500000_digits.txt`).
 - `glaisher_kinkelin_v7.py` — импортируемое snake_case-имя, раздельный
   вывод, та же математика v6.
-- `A_1500000_preview.txt` — первые и последние 1000 цифр с метаданными и
-  хешами; не заменяет канонический файл цифр.
-- `A_1500000_digit_counts.md` — статистика частот по каноническому файлу
-  цифр и проверки хешей.
-- Каталоги `1100000/` и `1100000v2/` — архив предыдущего результата
-  (1 100 000 знаков); его корневые канонические файлы
-  `A_1100000_certified.txt`, `A_1100000_digits.txt` и
-  `A_1100000_digit_counts.md` удалены при чистке репозитория. Первые
-  1 100 000 цифр текущего результата по-прежнему совпадают с прежним
-  сертифицированным префиксом (это проверялось до удаления).
+- `scripts/split_v6_output.py` и `scripts/make_preview.py` — конвертер
+  архивного v6-вывода и генератор превью.
 - `.gitattributes` фиксирует LF для канонических текстов (включая
   сертификаты, цифры, Python, Markdown, Lean и JSON); `.gitignore`
   ограничен Python/временными файлами и не скрывает опубликованные
   артефакты.
-- `CITATION.cff` и `.zenodo.json` содержат архивный DOI версии
-  `10.5281/zenodo.25405080` и concept DOI `10.5281/zenodo.25405079`.
-  Версия опубликована на Zenodo из GitHub-релиза `v1500000-zenodo`;
-  артефакты совпадают с `v1500000`. Архивный снимок соответствует
-  коммиту `d7626e0` (тег `v1500000`); более поздние Lean-коммиты в него
-  не входят.
+- `CITATION.cff` и `.zenodo.json` описывают версию 2 000 000 знаков.
+  Архивный DOI предыдущей версии `v1500000` —
+  `10.5281/zenodo.25405080`, concept DOI — `10.5281/zenodo.25405079`.
+  DOI текущей версии `v2000000` присваивается Zenodo при архивировании
+  релиза; после назначения он будет добавлен в метаданные.
 
 ## Зависимости и ограничения
 
@@ -207,25 +231,29 @@ Python. Это не проверка в proof assistant. Хеши связыва
 <details>
 <summary><b>English summary</b></summary>
 
-This repository contains an interval certificate for the first **1,500,000
+This repository contains an interval certificate for the first **2,000,000
 decimal digits** of the Glaisher–Kinkelin constant
 $A=\exp((\gamma+\ln 2\pi)/12-\zeta'(2)/(2\pi^2))$ (OEIS A074962), produced
-by `glaisher_v6` (archived run `1500000`: 12 processes, 40 GiB memory
-budget, 106,937.504 s, $n=1{,}959{,}388$, $P=4{,}982{,}953$ bits). The
-canonical files are `A_1500000_certified.txt` (dyadic endpoints, metadata,
-digest) and `A_1500000_digits.txt` (`1.` + 1,500,000 digits, LF). The
-interval width is $1.669535\times10^{-1500011}$ (about 11 guard digits).
-They were split from the archived combined v6 output `1500000/A_1500000.txt`
-by `scripts/split_v6_output.py` without changing the digits.
+directly by `glaisher_v7` (archived run `2000000/`: 12 processes, one FLINT
+thread each, 48 GiB memory budget, 205,286.531 s, $n=2{,}612{,}512$,
+$P=6{,}643{,}918$ bits, working precision $6{,}644{,}291$ bits). The
+canonical files are `A_2000000_certified.txt` (dyadic endpoints, metadata,
+digest) and `A_2000000_digits.txt` (`1.` + 2,000,000 digits, LF). The
+interval width is $1.725351\times10^{-2000011}$ (about 11 guard digits).
+The first 1,500,000 digits are byte-identical to the retained previous
+canonical file `A_1500000_digits.txt`.
 
 The pure-stdlib verifier `verification/verify_certificate.py` checks ASCII/LF
 format, metadata consistency, $0<A_{\mathrm{lo}}<A_{\mathrm{hi}}$,
 $\lfloor10^D A_{\mathrm{lo}}\rfloor=\lfloor10^D A_{\mathrm{hi}}\rfloor=$
 the digits file, width below one decimal cell, the internal
 `sha256_digits`, the 109-digit OEIS prefix, and optional pinned SHA-256
-values. This is a consistency check of the serialized interval and files,
-**not** an independent Arb re-audit. A full Arb re-audit is `NOT_RUN`, so the
-overall status is `INCOMPLETE`, not `PASS`.
+values. The v7 planner `make_plan(2_000_000)` also reproduces the recorded
+`bits`, `P`, `n`, `work_prec`, `tail_exp2` and `fixed_exp2`, and
+`tail_exponent(n-1)` is below target. These are consistency checks of the
+serialized interval, metadata and files, **not** an independent Arb
+re-audit. A full independent Arb re-audit is `NOT_RUN`, so the overall
+status is `INCOMPLETE`, not `PASS`.
 
 `glaisher_kinkelin_v7.py` keeps the v6 mathematics and writes the split
 files. The Lean 4 / Mathlib package in `lean/` compiles with Lean `v4.36.0`
@@ -233,9 +261,11 @@ and Mathlib `v4.36.0`; it formalizes the Borwein coefficients and error
 budgets, the decimal-cell isolation lemma, the main certification theorem
 `certification_implies_correct_digits`, and the dyadic bridge
 `certified_digits_sound`. The analytic Borwein/Cauchy tail estimate and the
-Chebyshev identity remain unformalized, and the concrete 1,500,000-digit
-certificate is not checked by the Lean kernel. The archival version DOI is
-10.5281/zenodo.25405080 (concept DOI 10.5281/zenodo.25405079); it archives
-release `v1500000-zenodo` at commit `d7626e0`. License: MIT.
+Chebyshev identity remain unformalized (the former is an explicit hypothesis
+`BorweinTailEstimate`), and the concrete 2,000,000-digit certificate is not
+checked by the Lean kernel. The previous version DOI (1,500,000 digits) is
+10.5281/zenodo.25405080; the concept DOI is 10.5281/zenodo.25405079. The
+version DOI for `v2000000` is assigned by Zenodo when the release is
+archived. License: MIT.
 
 </details>

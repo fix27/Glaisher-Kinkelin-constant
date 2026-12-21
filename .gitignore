@@ -29,5 +29,7 @@ dist/
 .lake/
 
 # NOTE: published certificates and digit files are tracked artefacts:
-# *_certified.txt, *_digits.txt, 1500000/A_1500000.txt and
-# 1500000/Glaisher-Kinkelin_v6.py must not be ignored.
+# *_certified.txt, *_digits.txt, 1500000/A_1500000.txt,
+# 1500000/Glaisher-Kinkelin_v6.py, 2000000/A_2000000_certified.txt,
+# 2000000/A_2000000_digits.txt and 2000000/glaisher_kinkelin_v7.py must not
+# be ignored.

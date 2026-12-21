@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: >-
-  If you use these data, code or the computed digits, please cite this
-  repository using the version DOI 10.5281/zenodo.25405080 (concept DOI
-  10.5281/zenodo.25405079).
-title: "Glaisher-Kinkelin constant: 1,500,000 decimal digits"
+  If you use these data, code or the computed digits, please cite the
+  archived version DOI assigned by Zenodo for release v2000000. The concept
+  DOI for all versions is 10.5281/zenodo.25405079; the previous version DOI
+  for the 1,500,000-digit result is 10.5281/zenodo.25405080.
+title: "Glaisher-Kinkelin constant: 2,000,000 decimal digits"
 type: software
 authors:
   - family-names: Pozdnyakov
@@ -11,18 +12,17 @@ authors:
     affiliation: "Surgut, Khanty-Mansi Autonomous Okrug - Yugra, Russia"
     email: fix@inbox.ru
     alias: fix27
-version: "1500000"
-date-released: 2026-12-18
+version: "2000000"
+date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/fix27/Glaisher-Kinkelin-constant"
-doi: 10.5281/zenodo.25405080
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.25405080
-    description: "Version DOI for release v1500000-zenodo (1,500,000 digits)"
   - type: doi
     value: 10.5281/zenodo.25405079
     description: "Concept DOI for all versions of this software"
+  - type: doi
+    value: 10.5281/zenodo.25405080
+    description: "Version DOI for the previous release v1500000 (1,500,000 digits)"
 keywords:
   - Glaisher-Kinkelin constant
   - interval arithmetic
@@ -32,24 +32,29 @@ keywords:
   - Chebyshev fast doubling
   - OEIS A074962
 abstract: >-
-  Interval certificate for the first 1,500,000 decimal digits of the
+  Interval certificate for the first 2,000,000 decimal digits of the
   Glaisher-Kinkelin constant A = exp((gamma + ln(2*pi))/12 - zeta'(2)/(2*pi^2)),
-  produced by glaisher_v6 (archived run 1500000: n=1,959,388 terms,
-  bits=4,982,925, P=4,982,953 bits, work_prec=4,983,265 bits, 12 processes,
-  40 GiB memory budget, 106,937.504 s). The canonical certificate stores exact
-  dyadic endpoints A_lo < A_hi with S=4,982,958 and
-  floor(10^1500000 * A_lo) = floor(10^1500000 * A_hi) equal to the separate
-  digits file; the interval width is 1.669535e-1500011 (about 11 guard
-  digits). The first 1,100,000 digits are byte-identical to the earlier
-  canonical 1,100,000-digit artifact. A pure-standard-library verifier checks
-  the serialized interval, digits, digest and 109-digit OEIS A074962 prefix.
-  A full independent Arb re-audit of the 1,500,000-digit run was not run; the
-  overall verification status is INCOMPLETE. The archival version DOI is
-  10.5281/zenodo.25405080; the concept DOI is 10.5281/zenodo.25405079.
+  produced directly by glaisher_v7 (archived run 2000000: n=2,612,512 terms,
+  bits=6,643,889, P=6,643,918 bits, work_prec=6,644,291 bits, 12 processes,
+  one FLINT thread per process, 48 GiB memory budget, 205,286.531 s). The
+  canonical certificate stores exact dyadic endpoints A_lo < A_hi with
+  S=6,643,921 and floor(10^2000000 * A_lo) = floor(10^2000000 * A_hi) equal
+  to the separate digits file; the interval width is 1.725351e-2000011 (about
+  11 guard digits). The first 1,500,000 digits are byte-identical to the
+  retained previous canonical 1,500,000-digit artifact. A pure-standard-library
+  verifier checks the serialized interval, digits, digest and 109-digit OEIS
+  A074962 prefix; the v7 planner reproduces the recorded plan metadata. A full
+  independent Arb re-audit of the 2,000,000-digit run was not run; the overall
+  verification status is INCOMPLETE. The concept DOI is
+  10.5281/zenodo.25405079; the previous version DOI is 10.5281/zenodo.25405080.
 references:
   - type: webpage
     title: "Decimal expansion of the Glaisher-Kinkelin constant (OEIS A074962)"
     authors:
       - name: "OEIS Foundation Inc."
     url: "https://oeis.org/A074962"
-    date-accessed: 2026-12-18
+    date-accessed: 2026-12-21
+  - type: webpage
+    title: "Archive of release v1500000: 1,500,000 certified decimal digits of the Glaisher-Kinkelin constant (Zenodo)"
+    url: "https://doi.org/10.5281/zenodo.25405080"
+    date-accessed: 2026-12-21

@@ -1,12 +1,19 @@
-# SHA-256 checksums for the canonical Glaisher-Kinkelin 1,500,000-digit artifacts, code, paper, Lean package and documentation.
+# SHA-256 checksums for the canonical Glaisher-Kinkelin 2,000,000-digit artifacts,
+# retained 1,500,000-digit artifacts, code, paper, Lean package and documentation.
 # Canonical form: ASCII, LF line endings, no BOM (see .gitattributes).
 # These hashes are a reference, not a proof: verify them against an independent copy.
 # Verify all files with:  sha256sum -c SHA256SUMS.txt
-# Verify the certificate and digits with:
-#   python verification/verify_certificate.py \\
-#       --cert A_1500000_certified.txt --digits-file A_1500000_digits.txt \\
+# Verify the current certificate and digits with:
+#   python verification/verify_certificate.py \
+#       --cert A_2000000_certified.txt --digits-file A_2000000_digits.txt \
 #       --sha256-manifest SHA256SUMS.txt
-# Legacy combined v6 files are intentionally not listed here; their provenance and hashes are documented in README.md, RELEASE_v1500000.md and A_1500000_digit_counts.md.
+# Archive-only run directories (1100000/, 1100000v2/, 1500000/, 2000000/) are
+# intentionally not listed here; their provenance and hashes are documented in
+# README.md, RELEASE_v2000000.md, RELEASE_v1500000.md and A_*_digit_counts.md.
+39b8eff1aae661a913abc0c204f91fd3402bda1d2812d79e2c5f6a26e4fda792  A_2000000_certified.txt
+04dc055232e6bbe13e470218f7495269eb7c358687805a1f62a68d642af0b215  A_2000000_digits.txt
+dc6349a46a570bdffeec0a569cd41d3fd2a4ad6f0990fba300b40a5d020e0b93  A_2000000_digit_counts.md
+782a473e594fb2af8644b07fbb8ec914864cd41990c9569df603913835313459  A_2000000_preview.txt
 80e4e87734f9b3c837e8044c200c2dbf7c10f46be383aefe956237e6791332d4  A_1500000_certified.txt
 4c3df3f2f8aef3f9342c4c99640d5c58f1482658f732844fb9106df8748ec992  A_1500000_digits.txt
 c3075f73f324051cced3d1debe64c658556cf5def32bd1dc4c3c3d40e18c7ba2  A_1500000_digit_counts.md
@@ -16,16 +23,19 @@ c3075f73f324051cced3d1debe64c658556cf5def32bd1dc4c3c3d40e18c7ba2  A_1500000_digi
 a70c0c91c0f27b95ee800220598169053e3da5dcea58dce7207f25cb9f266599  scripts/make_preview.py
 daab900863712b1309eb473bc27b09a488a1859c29503859d28307c5b17f3cfd  verification/certificate.py
 9d41f101caa225ff79156742671325fb98cf23df24b4b5645bd198db90fb80ab  verification/verify_certificate.py
-c1a67b5ebcc2d256ff397b98eefc40b0654e4b923e9cd787c1a3025ecc972c29  verification/test_certificate.py
-add0de1cee9cd5fad0cd0c4a83dc6412f881d9c6e437a2255fe97d78b80fb830  verification/README.md
-766164ee7802305ee4299ef1a0b3a3d971d9606935ca39ea6c1f668cbbcbaff3  PROOF.md
-1b4ea52df429088a311cc2293ed9a27963e9e19abb9a6eb4eba6902f83d8995f  README.md
-28072b06f48ede36c355fab92ca93dc69c875e33f367357964bfd21af75b5275  CHANGELOG.md
+f0891960b0f98e4f0fa705b862b6647a706869e2b304af191c19e7311637443b  verification/test_certificate.py
+76ea49d5adbfa81def058747b51cb767e18d0dcf600167a383097ec3619e8dd4  verification/README.md
+b2cc9c696c455414b3e6d2880485a7fe9978a1f4252e30e041df4afc176a4a18  PROOF.md
+aa4e39601b0f4e863a5046bccb85e2219969f403f1b7fb2d1416ed344e703e27  README.md
+ddfe262b0a6b49512d9870b1613058f4949c5737db192be4326ee30e8171d6d9  CHANGELOG.md
+77fa4ff61956c61f0fbde7acaa37e42624fdddf2699ca6f1afedeec7d43ee808  RELEASE_v2000000.md
 f5a45daaf3c663e2be5dcad5d1d7cebc5c298ed30e47997791b7ff6984721810  RELEASE_v1500000.md
-5e90acc3c7cfa10bf135c66228df0d5bfbc782a4ca00dd9a0dd219e5eb23648e  CITATION.cff
-56b8c406d8b85f96c37e291d4c8fbf2c26d9eff3db6e1109d0176b2d82ad46ec  .zenodo.json
-5377ed5ffe61ea9772084f7c81df3bcbfcb3a7125f8c76c710da26b995db996c  .gitattributes
-a336a10f3c84ddbd99d94bc2986826f1f3e7c3cccd5ee620e15e03586547c7c5  .gitignore
+9fce7f045cc2279b419b8f590999c4cfb9661405de2ca36e3426b4b0584b5485  CITATION.cff
+72f703eff6db18f4356419d9179d633f00f02c6fdee38999b997839b12319ccc  .zenodo.json
+bdfae38a34ee6032a2d1283da01be6b270f6267c571b5b848faebf16db0691a9  .gitattributes
+c579db552225ed12226c4ec536b6d1c1a99d29a77c89c9ca27bab91fc6fd05ff  .gitignore
+28765000d460ed72173e4b145f8c115864d5ba9635b6fce86584b04b3e62e4ec  paper/main-2000000.tex
+1c53171ae742660518a4993fab4d7779002092ae11685e2d7235f0d398fdf4ec  result_gk_2000000.pdf
 f371358dd4525384ac29b9fbd6eb02ca9fbc086e8f12599b6692d34b36637171  paper/main-1500000.tex
 89196f69ba7727f44f047d910106a5268a9f225aaea8ad86e499d6fe647ef825  result_gk_1500000.pdf
 dad0de8b24cb641ee388cc306e91dc656c8b196bb30893ab10620ffcdd7ebfc3  lean/GlaisherDecimalCell.lean

@@ -8,32 +8,92 @@ numeric release versions matching the certified digit count
 
 ## [Unreleased]
 
+## [2000000] - 2026-12-21
+
 ### Added
 
-- `lean/GlaisherKinkelinCore.lean`: Lean 4.36 specification of the
-  Glaisher–Kinkelin constant, Borwein coefficients `u_k`/`d_n`/`w_m`,
-  analytic error budgets, proved local and summed fixed-point bounds, and
-  the main decimal certification theorem
-  `certification_implies_correct_digits`.
-- `lean/GlaisherKinkelin.lean`: umbrella module and real-valued bridge
-  `certified_digits_sound` from exact dyadic certificate floors to the
-  certification theorem.
-- Zenodo archival DOI for release `v1500000-zenodo` (commit `d7626e0`):
-  version DOI [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080),
-  concept DOI [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079),
-  record <https://zenodo.org/records/25405080>. `CITATION.cff`,
-  `.zenodo.json`, `README.md`, and `RELEASE_v1500000.md` updated.
+- Canonical `glaisher_certificate_v1` artifacts in the repository root for
+  the 2,000,000-digit result:
+  - `A_2000000_certified.txt` (3,322,502 bytes; SHA-256
+    `39b8eff1aae661a913abc0c204f91fd3402bda1d2812d79e2c5f6a26e4fda792`),
+  - `A_2000000_digits.txt` (`1.` + 2,000,000 digits + LF, 2,000,003 bytes;
+    SHA-256
+    `04dc055232e6bbe13e470218f7495269eb7c358687805a1f62a68d642af0b215`).
+  Both were written directly by `glaisher_v7` in archived run `2000000/`
+  (12 processes, one FLINT thread per process, 48 GiB memory budget,
+  205,286.531 s; `n = 2,612,512`, `bits = 6,643,889`, `P = 6,643,918`,
+  `work_prec = 6,644,291`, `S = 6,643,921`). The copies in `2000000/` are
+  byte-identical to the root files.
+- `A_2000000_preview.txt`: first and last 1000 digits with metadata and
+  hashes.
+- `A_2000000_digit_counts.md`: exact digit frequencies in prefixes up to
+  2,000,000 digits, descriptive chi-square statistics, entropy, and
+  provenance, including the retained 1,500,000-digit prefix columns.
+- `paper/main-2000000.tex` and the compiled `result_gk_2000000.pdf`
+  (pdfLaTeX/MiKTeX): method, error budget, certificate checks, plan
+  cross-check, hashes, digit statistics, reproducibility, and audit limits.
+- `RELEASE_v2000000.md`: release notes and verification table.
+- Lean modules `lean/GlaisherKinkelinCore.lean`,
+  `lean/GlaisherKinkelin.lean`, `lean/GlaisherDecimalCell.lean`: Lean 4.36
+  specification, proved fixed-point bounds, certification theorem, and
+  real-valued dyadic bridge (added 2026-12-19; compiled in Lean v4.36.0 /
+  Mathlib v4.36.0).
+- Zenodo archival DOI for the previous release `v1500000-zenodo` (commit
+  `d7626e0`): version DOI
+  [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080), concept
+  DOI [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079),
+  record <https://zenodo.org/records/25405080> (added 2026-12-19).
 
 ### Changed
 
-- `lean/lakefile.toml` now builds the `GlaisherKinkelin` library with the
-  new modules; `lean/lake-manifest.json` records the fetched Mathlib
-  `v4.36.0` dependency graph.
-- `lean/README.md`, `lean/OPEN_ITEMS.md`, root `README.md`, and `PROOF.md`
-  document the successful Lean 4.36 / Mathlib 4.36 build and the remaining
-  unformalized analytic obligations.
-- `SHA256SUMS.txt` refreshed for the changed documentation and Lake files,
-  and now also lists the new Lean modules.
+- `README.md`, `PROOF.md`, `verification/README.md`,
+  `CITATION.cff`, and `.zenodo.json` now document the 2,000,000-digit
+  result, its parameters and limits, while retaining the previous
+  1,500,000-digit canonical artifacts and release notes.
+- `verification/test_certificate.py` now has 18 tests (16 pass, 2 historical
+  tests skipped because the root 1,100,000-digit files were removed). Added
+  checks for the canonical 2,000,000-digit pair and for its first 1,500,000
+  digits matching `A_1500000_digits.txt`.
+- `lean/lakefile.toml` builds the `GlaisherKinkelin` library with the new
+  modules; `lean/lake-manifest.json` records the fetched Mathlib `v4.36.0`
+  dependency graph. `lean/README.md`, `lean/OPEN_ITEMS.md`, root `README.md`,
+  and `PROOF.md` document the successful Lean 4.36 / Mathlib 4.36 build and
+  the remaining unformalized analytic obligations.
+- `.gitattributes` and `.gitignore` comments now mention the `2000000/`
+  archived run directory and its canonical artifacts.
+- `SHA256SUMS.txt` refreshed for the new canonical artifacts, preview, digit
+  counts, paper, release notes, changed documentation, scripts, verification
+  code, configuration, and Lean files.
+
+### Verification
+
+- Serialized interval, digits file, metadata consistency, internal
+  `sha256_digits`, 109-digit OEIS A074962 prefix, and the first 1,500,000
+  digits matching the retained canonical `A_1500000_digits.txt`: **PASS**.
+- Interval width: `1.725351 × 10^-2000011` (11 guard digits); scale
+  `S = 6,643,921`; `W = 558,083,846`; required bits `6,643,889`; fixed-point
+  scale `P = 6,643,918`; working precision `6,644,291`; `n = 2,612,512`;
+  12 processes / 1 FLINT thread; 48 GiB budget; elapsed `205,286.531 s`
+  (≈57.02 h).
+- v7 planner cross-check: `make_plan(2_000_000)` reproduces the recorded
+  `bits`, `P`, `n`, `work_prec`, `tail_exp2` and `fixed_exp2`, and
+  `tail_exponent(n−1)` is below the target; metadata consistency only, not
+  an interval recomputation: **PASS**.
+- `python verification/test_certificate.py`: 18 tests, 16 pass, 2 skipped.
+- `python glaisher_kinkelin_v7.py --self-test`: passes (Python 3.15.2,
+  `python-flint` 0.9.0).
+- `python -m py_compile` on `glaisher_kinkelin_v7.py` and the verification
+  and script files: passes.
+- Independent full Arb re-audit of the 2,000,000-digit run: **NOT_RUN**.
+- Full production recomputation of 2,000,000 digits in v7: **NOT_RUN**
+  (the recorded run is the source of the result).
+- Concrete 2,000,000-digit check by Lean: **NOT_RUN** (package compiled
+  2026-12-19 in Lean v4.36.0 / Mathlib v4.36.0; analytic tail estimate is an
+  explicit hypothesis and the concrete certificate is not checked).
+- Overall release status: **INCOMPLETE**, not `PASS`.
+- Zenodo DOI: previous version `10.5281/zenodo.25405080`; concept
+  `10.5281/zenodo.25405079`; version DOI for `v2000000` is assigned when the
+  release is archived by Zenodo.
 
 ## [1500000] - 2026-12-18
 

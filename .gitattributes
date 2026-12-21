@@ -4,9 +4,10 @@
 # certificates, digits files, Python sources and documentation to CRLF;
 # byte counts and SHA-256 values in SHA256SUMS.txt then no longer match.
 # Keep new canonical artefacts LF.  Historical combined v6 files
-# (A_1100000.txt, 1100000/, 1100000v2/, 1500000/A_1500000.txt) are preserved
-# as committed; the canonical split files are A_*_certified.txt and
-# A_*_digits.txt.
+# (A_1100000.txt, 1100000/, 1100000v2/, 1500000/A_1500000.txt) and the
+# archived v7 run directory 2000000/ are preserved as committed; the current
+# canonical split files are A_2000000_certified.txt and A_2000000_digits.txt
+# (the 1,500,000-digit canonical files are retained as the previous result).
 
 * text=auto eol=lf
 

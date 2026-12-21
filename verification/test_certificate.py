@@ -286,6 +286,34 @@ class CertificateTests(unittest.TestCase):
         self.assertEqual(report["digits"], 1_500_000)
         self.assertEqual(report["guard_digits"], 11)
 
+    def test_canonical_2000000_artifact_if_present(self) -> None:
+        cert_path = _ROOT / "A_2000000_certified.txt"
+        digits_path = _ROOT / "A_2000000_digits.txt"
+        if not cert_path.is_file() or not digits_path.is_file():
+            self.skipTest("canonical 2,000,000-digit artifact is not present")
+        report = verify(cert_path, digits_path)
+        self.assertEqual(report["digits"], 2_000_000)
+        self.assertEqual(report["version"], "glaisher_v7")
+        self.assertEqual(report["scale_bits"], 6_643_921)
+        self.assertEqual(report["guard_digits"], 11)
+        self.assertEqual(report["width_mantissa"], "1.725351")
+        self.assertEqual(report["width_exponent"], -2_000_011)
+        self.assertEqual(
+            report["sha256_digits"],
+            "34375b0564d5abeb597a9cca5a32a7e2f3a5db562e69d0a3c8ff3a1801addc4e",
+        )
+
+    def test_2000000_prefix_matches_1500000_if_present(self) -> None:
+        digits_20 = _ROOT / "A_2000000_digits.txt"
+        digits_15 = _ROOT / "A_1500000_digits.txt"
+        if not digits_20.is_file() or not digits_15.is_file():
+            self.skipTest("canonical 1,500,000 or 2,000,000 digit files are not present")
+        body_20 = digits_20.read_text(encoding="ascii").rstrip("\n")
+        body_15 = digits_15.read_text(encoding="ascii").rstrip("\n")
+        self.assertEqual(len(body_20), 2 + 2_000_000)
+        self.assertEqual(len(body_15), 2 + 1_500_000)
+        self.assertEqual(body_20[: len(body_15)], body_15)
+
     def test_split_v6_matches_canonical_small_case(self) -> None:
         cert_path, digits_path, fields = make_small_case(self.tmp)
         cert_bytes, digits_bytes, report = split_v6_output.split_v6_bytes(
