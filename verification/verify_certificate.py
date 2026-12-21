@@ -3,8 +3,8 @@
 
 Usage:
     python verification/verify_certificate.py \
-        --cert A_1100000_certified.txt \
-        --digits-file A_1100000_digits.txt \
+        --cert A_2000000_certified.txt \
+        --digits-file A_2000000_digits.txt \
         --sha256-manifest SHA256SUMS.txt
 
 The verifier uses only the Python standard library and exact integer

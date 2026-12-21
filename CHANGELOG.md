@@ -8,6 +8,74 @@ numeric release versions matching the certified digit count
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/analyze_digits.py`: reproducible analysis of the certified digits
+  file covering A229193 (first occurrences), A225763 (Earls sequence, with
+  new term `n=6 -> 1551346`, extending the 5 OEIS b-file terms), A118420
+  (prime-prefix lengths), the forbidden strings `0123456789` and
+  `9876543210`, the last new `n`-digit strings, and prefix digit frequencies.
+  It verifies the certificate/digits pair, accepts `--sha256-manifest`, has a
+  `--no-primes` stdlib-only mode, and can run a bounded exhaustive BPSW scan
+  for A118420.
+- `A_2000000_digit_patterns.md`: report generated from the canonical
+  2,000,000-digit file. It records:
+  - A229193 matches `12, 1, 2, 18, 5, 22, 14, 7, 3, 10`;
+  - `0123456789` and `9876543210` have 0 occurrences in all 2,000,000
+    fractional digits;
+  - complete coverage of all `n`-digit strings for `n = 1..5` ends at
+    positions 22, 495, 8268, 100426, 1098342 (with initial `1` counted as
+    position 1); the last new strings are `5`, `98`, `478`, `9192`, `11862`;
+  - **correction to the quoted claim:** the last new 3-digit string `478`
+    first occurs at positions 8266–8268 and ends at **8268**, not 7233 (at
+    position 7233 the digits end `480` and start `058`). The other quoted
+    pairs (22/`5`, 495/`98`, 100426/`9192`) match;
+  - A118420: all ten lengths `7, 10, 18, 64, 71, 527, 1992, 5644, 8813,
+    19692` gave positive results; primality is proved with
+    `fmpz.is_prime` for `L <= 527`, while `1992, 5644, 8813, 19692` are
+    Baillie-PSW probable primes (not claimed as proved). An exhaustive BPSW
+    scan for `L = 1..1992` found no other prime prefixes.
+- `verification/test_analysis.py`: 10 tests for the analysis helpers and the
+  canonical results, including independent checks of every count column in
+  `A_2000000_digit_counts.md` (`10^1..10^6`, 1,500,000, 2,000,000), its
+  chi-square/p values, and the A118420 scan to 1992.
+
+### Changed
+
+- Clarified the `KNOWN_PREFIX` comment in `verification/certificate.py`
+  (109 digits after the decimal point, matching the stored prefix and the
+  verifier output).
+- Updated the example/docstring commands in `glaisher_kinkelin_v7.py` and
+  `verification/verify_certificate.py` from the 1,500,000-digit release to the
+  current 2,000,000-digit canonical files.
+- `README.md` and `verification/README.md` now document the new analysis
+  script/report and the 10 analysis tests; the combined test discovery has
+  28 tests (26 pass, 2 historical 1.1M tests skipped).
+- `A_2000000_digit_patterns.md` (and `scripts/analyze_digits.py` default)
+  reports digit frequencies for the first `10^n` fractional digits with
+  `n = 1..6` (including `10^6`), not only `n = 1..5`; tests cover the added
+  `10^6` column.
+- `SHA256SUMS.txt` refreshed for the new files and the modified
+  documentation/code.
+
+### Verification
+
+- `python -m unittest discover -s verification -p "test_*.py"`: 28 tests,
+  26 pass, 2 skipped (missing historical 1.1M root files only).
+- `python verification/test_certificate.py`: 18 tests, 16 pass, 2 skipped;
+  `python verification/test_analysis.py`: 10 tests, all pass.
+- `python glaisher_kinkelin_v7.py --self-test`: passes (Python 3.14.6,
+  `python-flint` 0.9.0).
+- `python verification/verify_certificate.py --cert A_2000000_certified.txt
+  --digits-file A_2000000_digits.txt --sha256-manifest SHA256SUMS.txt`:
+  serialized interval/files/109-digit OEIS prefix and manifest hashes pass
+  (exit 0); independent full Arb re-audit remains **NOT_RUN**, so the overall
+  audit status remains **INCOMPLETE**, not `PASS`.
+- Independent recomputation verified every cell of
+  `A_2000000_digit_counts.md` (counts, chi-square, p-values, maximum
+  deviation, 2M entropy `3.321924069775...` vs `log2 10`); no discrepancies
+  found in that table.
+
 ## [2000000] - 2026-12-21
 
 ### Added
