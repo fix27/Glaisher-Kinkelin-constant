@@ -41,6 +41,7 @@ $$
 | Архив Zenodo предыдущей версии (1.5M) | [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080) |
 | Concept DOI (все версии) | [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079) |
 | История версий | [`CHANGELOG.md`](CHANGELOG.md) |
+| Release notes v2000000 | [`RELEASE_v2000000.md`](RELEASE_v2000000.md) |
 | Хеши канонических файлов | [`SHA256SUMS.txt`](SHA256SUMS.txt) |
 
 Текущий результат получен напрямую `glaisher_v7` (архивный запуск
@@ -240,8 +241,10 @@ dyadic-границ `certified_digits_sound`, локальная оценка ф
   `10.5281/zenodo.25486718` (Zenodo record 25486718), DOI предыдущей
   версии `v1500000` — `10.5281/zenodo.25405080`, concept DOI —
   `10.5281/zenodo.25405079`. Zenodo архивировал релиз `v2000000` из
-  коммита `8eb7b8f` (тег `v2000000`); последующий коммит с добавлением
-  DOI в документацию в архивный снимок не входит.
+  коммита `8eb7b8f` (тег `v2000000`); последующие коммиты — добавление DOI
+  в документацию `4846589`, анализ шаблонов `6c9a0f0` и обновление
+  release notes/статьи/манифеста — в архивный снимок не входят, но доступны
+  в `main` и в актуальных заметках GitHub-релиза.
 
 ## Зависимости и ограничения
 
@@ -299,8 +302,10 @@ Chebyshev identity remain unformalized (the former is an explicit hypothesis
 `BorweinTailEstimate`), and the concrete 2,000,000-digit certificate is not
 checked by the Lean kernel. The version DOI for this release (2,000,000
 digits) is 10.5281/zenodo.25486718 (Zenodo record 25486718, archived from
-tag `v2000000` / commit `8eb7b8f`); the previous version DOI (1,500,000
-digits) is 10.5281/zenodo.25405080 and the concept DOI is
-10.5281/zenodo.25405079. License: MIT.
+tag `v2000000` / commit `8eb7b8f`; later DOI-metadata and digit-pattern
+analysis commits are in `main` and these release notes but not in that
+Zenodo snapshot); the previous version DOI (1,500,000 digits) is
+10.5281/zenodo.25405080 and the concept DOI is 10.5281/zenodo.25405079.
+License: MIT.
 
 </details>

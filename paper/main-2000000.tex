@@ -268,12 +268,19 @@ The current canonical files were written directly by the archived
 \texttt{glaisher\_v7} run in \path{2000000/}; unlike the earlier
 $1{,}500{,}000$-digit result, no conversion from a combined v6 output was
 needed. The archived copies in \path{2000000/} match the root canonical
-files byte-for-byte. The archived copy of the producer differs from the root
-\texttt{glaisher\_kinkelin\_v7.py} only in two docstring example lines; the
-root producer has SHA-256
-\path{886207279afdeda512decb2603ba90f27134f9cc44d21c85bc82a61efdb290b6}.
+files byte-for-byte. The archived producer differs from the current root
+\texttt{glaisher\_kinkelin\_v7.py} only in two docstring example lines (the
+root examples now use the 2,000,000-digit files); executable code is
+unchanged. The hashes are:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+root producer & \texttt{f4c08a9a696fa7c5e6d1b08193f0e86b31c531f1014d9f2b70c76c5db0f95108} \\
+archived copy & \texttt{654befd55f797f447b4a9de2a194d897ee1e67aa05bb5309e8094b09ecb89410} \\
+\end{tabular}
+\end{center}
 Table~\ref{tab:files} lists the release artifacts. The complete list of
-hashes is in \path{SHA256SUMS.txt}; it is regenerated last so that it can
+40 hashes is in \path{SHA256SUMS.txt}; it is regenerated last so that it can
 also cover documentation, scripts, verification code and Lean files.
 
 \begin{table}[h]
@@ -286,11 +293,12 @@ File & Bytes & SHA-256 (prefix) \\
 \texttt{A\_2000000\_certified.txt} & $3{,}322{,}502$ & \texttt{39b8eff1aae661a9\ldots} \\
 \texttt{A\_2000000\_digits.txt} & $2{,}000{,}003$ & \texttt{04dc055232e6bbe1\ldots} \\
 \texttt{A\_2000000\_preview.txt} & $2{,}815$ & see \texttt{SHA256SUMS.txt} \\
+\texttt{A\_2000000\_digit\_patterns.md} & $10{,}676$ & \texttt{787edb50740e67bb\ldots} \\
 \texttt{2000000/glaisher\_kinkelin\_v7.py} & $64{,}336$ & \texttt{654befd55f797f44\ldots} \\
 \bottomrule
 \end{tabular}
-\caption{Canonical and archived-run artifacts. Full hashes appear in the
-manifest and in the certificate.}
+\caption{Canonical, report and archived-run artifacts. Full hashes appear in
+the manifest and in the certificate.}
 \label{tab:files}
 \end{table}
 
@@ -340,6 +348,36 @@ The first 100 and last 100 digits are reproduced in
 \texttt{A\_2000000\_preview.txt}; line breaks there are for readability
 only. The canonical digit string is the separate one-line file.
 
+\subsection*{Digit patterns and sequence cross-checks}
+
+The script \texttt{scripts/analyze\_digits.py} and report
+\texttt{A\_2000000\_digit\_patterns.md} extend the finite-prefix checks.
+With positions 1-based in the string \texttt{1} plus fractional digits, the
+first occurrences of $n=0,\ldots,9$ match OEIS A229193:
+$12,1,2,18,5,22,14,7,3,10$. The first five Earls-sequence terms (OEIS
+A225763) are $7,14,2264,1179,411556$; the report adds $n=6\to 1551346$
+(first \texttt{666666} in the fractional digits) and finds no occurrence for
+$n=7,\ldots,20$ within the certified prefix. The strings
+\texttt{0123456789} and \texttt{9876543210} each have zero occurrences among
+all 2,000,000 fractional digits. Complete coverage of all $10^n$ strings
+for $n=1,\ldots,5$ ends at positions $22,495,8268,100426,1098342$, with last
+new strings \texttt{5}, \texttt{98}, \texttt{478}, \texttt{9192},
+\texttt{11862}; for $n=6$, coverage is incomplete (864,368 of 1,000,000
+strings). This corrects a quoted n=3 value: \texttt{478} first occurs at
+positions 8266--8268 and ends at 8268, not 7233 (at 7233 the digits end
+\texttt{480} and start \texttt{058}).
+
+For OEIS A118420, all ten tested prime-prefix lengths
+$7,10,18,64,71,527,1992,5644,8813,19692$ gave positive results; primality
+is proved with \texttt{fmpz.is\_prime} for $L\le527$, while $1992,5644,
+8813,19692$ are Baillie--PSW probable primes, not claimed as proved. An
+exhaustive BPSW scan for $L=1,\ldots,1992$ found no other prime prefixes.
+Finally, every cell of the digit-frequency table above and of
+\texttt{A\_2000000\_digit\_counts.md} was recomputed independently; no
+discrepancies were found. All these are finite-prefix consistency checks:
+they neither prove absence beyond the certified prefix nor settle normality
+of $\Gk$ in base 10.
+
 \section{Reproducibility}
 
 The standard-library checks and tests run from the repository root:
@@ -349,13 +387,24 @@ python verification/verify_certificate.py \
     --digits-file A_2000000_digits.txt \
     --sha256-manifest SHA256SUMS.txt
 python verification/test_certificate.py
+python verification/test_analysis.py
+python -m unittest discover -s verification -p "test_*.py"
+python scripts/analyze_digits.py \
+    --cert A_2000000_certified.txt \
+    --digits-file A_2000000_digits.txt \
+    --sha256-manifest SHA256SUMS.txt \
+    --prime-scan-to 1992 \
+    --out A_2000000_digit_patterns.md
 python scripts/make_preview.py \
     --cert A_2000000_certified.txt \
     --digits-file A_2000000_digits.txt \
     --out A_2000000_preview.txt --count 1000
 \end{lstlisting}
-The suite has 18 tests: 16 pass and 2 historical tests are skipped because
-the root 1,100,000-digit files were removed earlier. The producer
+The certificate suite has 18 tests: 16 pass and 2 historical tests are
+skipped because the root 1,100,000-digit files were removed earlier; the
+10 analysis tests all pass. Combined discovery runs 28 tests, with 26
+passing and the same 2 historical skips. The 40-entry manifest pins the
+files. The producer
 \texttt{glaisher\_kinkelin\_v7.py} keeps the v6 mathematics and writes split
 files directly:
 \begin{lstlisting}
@@ -394,7 +443,9 @@ cited theorems, the analytic bounds in \texttt{PROOF.md}, and the runtime
 invariants verified by the producer. This is not a proof-assistant
 verification. The version DOI for this release (2,000,000 digits) is
 \texttt{10.5281/zenodo.25486718} (Zenodo record 25486718, archived from tag
-\texttt{v2000000}, commit \texttt{8eb7b8f}); the previous
+\texttt{v2000000}, commit \texttt{8eb7b8f}); later DOI-metadata and
+digit-pattern analysis commits are in \texttt{main} and these notes but are
+not in that snapshot. The previous
 $1{,}500{,}000$-digit version is archived under DOI
 \texttt{10.5281/zenodo.25405080}; the concept DOI is
 \texttt{10.5281/zenodo.25405079}. Normality, irrationality and related
