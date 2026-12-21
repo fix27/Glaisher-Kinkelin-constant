@@ -91,9 +91,13 @@ numeric release versions matching the certified digit count
   2026-12-19 in Lean v4.36.0 / Mathlib v4.36.0; analytic tail estimate is an
   explicit hypothesis and the concrete certificate is not checked).
 - Overall release status: **INCOMPLETE**, not `PASS`.
-- Zenodo DOI: previous version `10.5281/zenodo.25405080`; concept
-  `10.5281/zenodo.25405079`; version DOI for `v2000000` is assigned when the
-  release is archived by Zenodo.
+- Zenodo DOI: **10.5281/zenodo.25486718** (version, record 25486718,
+  archived from GitHub release `v2000000` at commit `8eb7b8f`); concept
+  `10.5281/zenodo.25405079`; previous version `10.5281/zenodo.25405080`.
+- Post-archival metadata update: `CITATION.cff`, `.zenodo.json`,
+  `README.md`, `RELEASE_v2000000.md`, `paper/main-2000000.tex`,
+  `result_gk_2000000.pdf` and `SHA256SUMS.txt` record the assigned version
+  DOI; this later commit is not part of the archived snapshot.
 
 ## [1500000] - 2026-12-18
 

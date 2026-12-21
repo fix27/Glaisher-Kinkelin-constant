@@ -1,6 +1,6 @@
 # Постоянная Глейшера–Кинкелина: 2 000 000 десятичных знаков
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25405080.svg)](https://doi.org/10.5281/zenodo.25405080)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25486718.svg)](https://doi.org/10.5281/zenodo.25486718)
 
 Постоянная Глейшера–Кинкелина задаётся формулой
 
@@ -35,7 +35,8 @@ $$
 | Предыдущий результат 1.5M | [`A_1500000_certified.txt`](A_1500000_certified.txt), [`A_1500000_digits.txt`](A_1500000_digits.txt), [`RELEASE_v1500000.md`](RELEASE_v1500000.md) |
 | Lean-пакет шага сертификации | [`lean/`](lean/README.md) |
 | Статья | [`paper/main-2000000.tex`](paper/main-2000000.tex), [`result_gk_2000000.pdf`](result_gk_2000000.pdf) |
-| Архив Zenodo предыдущей версии (DOI) | [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080) |
+| Архив Zenodo (DOI версии) | [10.5281/zenodo.25486718](https://doi.org/10.5281/zenodo.25486718), [record 25486718](https://zenodo.org/records/25486718) |
+| Архив Zenodo предыдущей версии (1.5M) | [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080) |
 | Concept DOI (все версии) | [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079) |
 | История версий | [`CHANGELOG.md`](CHANGELOG.md) |
 | Хеши канонических файлов | [`SHA256SUMS.txt`](SHA256SUMS.txt) |
@@ -212,10 +213,12 @@ dyadic-границ `certified_digits_sound`, локальная оценка ф
   ограничен Python/временными файлами и не скрывает опубликованные
   артефакты.
 - `CITATION.cff` и `.zenodo.json` описывают версию 2 000 000 знаков.
-  Архивный DOI предыдущей версии `v1500000` —
-  `10.5281/zenodo.25405080`, concept DOI — `10.5281/zenodo.25405079`.
-  DOI текущей версии `v2000000` присваивается Zenodo при архивировании
-  релиза; после назначения он будет добавлен в метаданные.
+  Архивный DOI текущей версии `v2000000` —
+  `10.5281/zenodo.25486718` (Zenodo record 25486718), DOI предыдущей
+  версии `v1500000` — `10.5281/zenodo.25405080`, concept DOI —
+  `10.5281/zenodo.25405079`. Zenodo архивировал релиз `v2000000` из
+  коммита `8eb7b8f` (тег `v2000000`); последующий коммит с добавлением
+  DOI в документацию в архивный снимок не входит.
 
 ## Зависимости и ограничения
 
@@ -263,9 +266,10 @@ budgets, the decimal-cell isolation lemma, the main certification theorem
 `certified_digits_sound`. The analytic Borwein/Cauchy tail estimate and the
 Chebyshev identity remain unformalized (the former is an explicit hypothesis
 `BorweinTailEstimate`), and the concrete 2,000,000-digit certificate is not
-checked by the Lean kernel. The previous version DOI (1,500,000 digits) is
-10.5281/zenodo.25405080; the concept DOI is 10.5281/zenodo.25405079. The
-version DOI for `v2000000` is assigned by Zenodo when the release is
-archived. License: MIT.
+checked by the Lean kernel. The version DOI for this release (2,000,000
+digits) is 10.5281/zenodo.25486718 (Zenodo record 25486718, archived from
+tag `v2000000` / commit `8eb7b8f`); the previous version DOI (1,500,000
+digits) is 10.5281/zenodo.25405080 and the concept DOI is
+10.5281/zenodo.25405079. License: MIT.
 
 </details>

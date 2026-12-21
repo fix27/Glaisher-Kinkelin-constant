@@ -9,9 +9,12 @@ Arb re-audit has **not** run. This is an extension of a published computation,
 
 - Repository: <https://github.com/fix27/Glaisher-Kinkelin-constant>
 - Version / tag: `2000000` / `v2000000`
-- Version DOI: assigned by Zenodo when this release is archived (the
-  previous version DOI is [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080))
+- Version DOI: [10.5281/zenodo.25486718](https://doi.org/10.5281/zenodo.25486718)
 - Concept DOI (all versions): [10.5281/zenodo.25405079](https://doi.org/10.5281/zenodo.25405079)
+- Zenodo record: <https://zenodo.org/records/25486718> (archived from GitHub
+  release `v2000000`, commit `8eb7b8f`; the later DOI-metadata documentation
+  commit is not in this snapshot)
+- Previous version DOI (1,500,000 digits): [10.5281/zenodo.25405080](https://doi.org/10.5281/zenodo.25405080)
 - License: MIT, see `LICENSE`
 - Paper: `paper/main-2000000.tex`; compiled PDF `result_gk_2000000.pdf`
 - Canonical artifacts: `A_2000000_certified.txt`, `A_2000000_digits.txt`
@@ -87,7 +90,7 @@ bytes only; `verify_certificate.py --sha256-manifest` reports
 | full independent Arb re-audit of the 2,000,000-digit run | **NOT_RUN** |
 | full v7 production recomputation of 2,000,000 digits | **NOT_RUN** |
 | Lean concrete 2,000,000-digit certificate check | **NOT_RUN** (package compiled 19.12.2026 in Lean v4.36.0 / Mathlib v4.36.0; analytic tail estimate is an explicit hypothesis and the concrete certificate is not checked by the Lean kernel) |
-| Zenodo DOI for `v2000000` | assigned when archived; previous version DOI `10.5281/zenodo.25405080` |
+| Zenodo DOI | **10.5281/zenodo.25486718** (version), **10.5281/zenodo.25405079** (concept); record 25486718 published 2026-12-21 |
 
 The plan cross-check confirms that the recorded `bits`, `P`, `n`,
 `work_prec`, `tail_exp2` and `fixed_exp2` agree with the v7 planner and that

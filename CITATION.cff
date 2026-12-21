@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: >-
   If you use these data, code or the computed digits, please cite the
-  archived version DOI assigned by Zenodo for release v2000000. The concept
-  DOI for all versions is 10.5281/zenodo.25405079; the previous version DOI
-  for the 1,500,000-digit result is 10.5281/zenodo.25405080.
+  version DOI 10.5281/zenodo.25486718 for release v2000000. The concept DOI
+  for all versions is 10.5281/zenodo.25405079; the previous version DOI for
+  the 1,500,000-digit result is 10.5281/zenodo.25405080.
 title: "Glaisher-Kinkelin constant: 2,000,000 decimal digits"
 type: software
 authors:
@@ -16,7 +16,11 @@ version: "2000000"
 date-released: 2026-12-21
 license: MIT
 repository-code: "https://github.com/fix27/Glaisher-Kinkelin-constant"
+doi: 10.5281/zenodo.25486718
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25486718
+    description: "Version DOI for release v2000000 (2,000,000 digits)"
   - type: doi
     value: 10.5281/zenodo.25405079
     description: "Concept DOI for all versions of this software"
@@ -45,7 +49,8 @@ abstract: >-
   verifier checks the serialized interval, digits, digest and 109-digit OEIS
   A074962 prefix; the v7 planner reproduces the recorded plan metadata. A full
   independent Arb re-audit of the 2,000,000-digit run was not run; the overall
-  verification status is INCOMPLETE. The concept DOI is
+  verification status is INCOMPLETE. The version DOI for this release is
+  10.5281/zenodo.25486718 (Zenodo record 25486718); the concept DOI is
   10.5281/zenodo.25405079; the previous version DOI is 10.5281/zenodo.25405080.
 references:
   - type: webpage
