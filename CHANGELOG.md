@@ -4,7 +4,7 @@ All notable changes to the certified Glaisher–Kinkelin results are recorded
 in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project uses
 numeric release versions matching the certified digit count
-(tag `v1500000`).
+(tags `v1500000` and `v2000000`).
 
 ## [Unreleased]
 
@@ -57,6 +57,16 @@ numeric release versions matching the certified digit count
   `10^6` column.
 - `SHA256SUMS.txt` refreshed for the new files and the modified
   documentation/code.
+- `RELEASE_v2000000.md` and the GitHub release notes for `v2000000` updated
+  in place to cover `A_2000000_digit_patterns.md`, `scripts/analyze_digits.py`,
+  `verification/test_analysis.py`, the current 40-entry manifest and progress
+  table, the corrected root `glaisher_kinkelin_v7.py` hash
+  (`f4c08a9a...`, docstring examples only), and the 28-test combined suite.
+  The tag `v2000000` and Zenodo snapshot remain at `8eb7b8f`; post-archive
+  commits are available on `main` and described in the release notes.
+- `paper/main-2000000.tex` and `result_gk_2000000.pdf` briefly document the
+  digit-pattern/sequence findings, the 28-test suite and the post-archive
+  status; root producer hash and test counts were refreshed.
 
 ### Verification
 
@@ -75,6 +85,11 @@ numeric release versions matching the certified digit count
   `A_2000000_digit_counts.md` (counts, chi-square, p-values, maximum
   deviation, 2M entropy `3.321924069775...` vs `log2 10`); no discrepancies
   found in that table.
+- `python scripts/analyze_digits.py --cert A_2000000_certified.txt
+  --digits-file A_2000000_digits.txt --sha256-manifest SHA256SUMS.txt
+  --prime-scan-to 1992` reproduces the committed patterns report; the
+  GitHub release body is refreshed with `gh release edit v2000000
+  --notes-file RELEASE_v2000000.md` (no new release or tag).
 
 ## [2000000] - 2026-12-21
 
