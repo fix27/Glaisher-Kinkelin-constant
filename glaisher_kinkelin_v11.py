@@ -11,29 +11,34 @@
     python glaisher_kinkelin_v11.py --self-test
 
 Необязательные переопределения авто-режима:
-    --workers N      число процессов (по умолчанию: по числу ядер CPU)
+    --workers N      число процессов (по умолчанию: min(ядра, π(n)/500); ≤61 на Windows)
     --memory-gb X    ОБЩИЙ бюджет RAM на все процессы (по умолчанию: 80% свободной)
     --out-prefix P   префикс выходных файлов (по умолчанию A_<digits>)
 
 v11 сохраняет математику, вычислительное ядро и формат сертификата v10
 (который, в свою очередь, сохраняет проверенное параллельное блочное ядро v7).
 
-Изменения v11 относительно v10:
-  * Родитель на стадиях 1 и 4 использует все ядра (ctx.threads), а не число
-    потоков, оставшихся после деления ядер на число процессов; рабочие
-    процессы получают threads = max(1, cpu_count() // workers).
-  * Число процессов оценивается по π(n) с порогом MIN_PRIMES_PER_WORKER;
-    на Windows дополнительно действует предел MAX_WORKERS_WINDOWS.
-  * Простые делятся на блоки сбалансированной стоимости (balanced_bounds):
-    учитываются число логарифмов в блоке и ожидаемая доля активных m в
-    обратном проходе; при вырожденном случае возможно равномерное разбиение.
-  * Уточнена оценка памяти таблицы коэффициентов (ALLOCATOR_OVERHEAD);
-    worker возвращает измеренное отношение прироста RSS к оценке таблицы
-    (table_ratio).
-  * Аварийное завершение worker-процесса (BrokenProcessPool) переводится в
-    RuntimeError с понятным сообщением; CLI возвращает код 3.
-  * Безопасный вывод в консоль: непредставимые символы заменяются, а не
-    приводят к UnicodeEncodeError (актуально для Windows-консоли).
+Изменения v11 относительно v10 (по профилю v7/v10):
+  * БАЛАНС БЛОКОВ.  Блок с малыми простыми тяжелее остальных: в нём активны
+    почти все m.  Границы блоков выбирает balanced_bounds() по оценке
+    стоимости (число логарифмов + ожидаемая доля активных шагов), а не по
+    равной длине; при нехватке памяти впритык — равномерное разбиение.
+  * ЧИСЛО ПРОЦЕССОВ в авто-режиме = min(ядра, π(n)/MIN_PRIMES_PER_WORKER=500);
+    на Windows дополнительно min(..., MAX_WORKERS_WINDOWS=61) — предел
+    ProcessPoolExecutor (WaitForMultipleObjects), в том числе для явного
+    --workers.  Родитель на стадиях 1 и 4 использует все ядра (ctx.threads).
+  * ПАМЯТЬ.  Таблица T_p освобождается по мере вычисления логарифмов; worker
+    возвращает table_ratio — измеренный прирост RSS / модель памяти таблицы.
+    ALLOCATOR_OVERHEAD и TABLE_SHARE зависят от платформы: Windows 1.12/0.80,
+    остальные 1.20/0.75 (см. константы).
+  * УСТОЙЧИВОСТЬ.  print не падает на символах вне локальной кодировки
+    (ζ, Σ, ≤ в cp1251), а обрыв worker-процесса (BrokenProcessPool) даёт
+    понятное сообщение; CLI возвращает код 3.
+
+Проверено и отвергнуто (в коде этого нет): ln p через AGM (медленнее arb.log
+на тёплых кэшах), постоянное смещение таблицы против фрагментации (на Windows
+фрагментации нет), пониженная точность ln p для больших простых (~2% времени),
+fmpz вместо Arb в проходе (теряется относительная точность и проверка радиуса).
 
 Математические формулы, целочисленные коэффициенты, интервальные радиусы и
 доказанные оценки ошибок не меняются.
@@ -172,34 +177,36 @@ WORK_GUARD_BITS = 128
 # Минимальное n (чтобы у любого блока были простые и формулы были невырожденными).
 MIN_TERMS = 8
 
-# Ниже этого числа цифр процессы запускать невыгодно (порог v7–v10;
-# в v11 выбор процессов идёт по оценке π(n) / MIN_PRIMES_PER_WORKER).
-PARALLEL_MIN_DIGITS = 5000
+# Минимум простых на процесс в авто-режиме.  По профилю (20k цифр, 2873 простых)
+# лучшее время даёт 4–6 процессов, 12 уже хуже: spawn и импорт FLINT в каждом
+# процессе не окупаются.  Явный --workers это правило не ограничивает.
+MIN_PRIMES_PER_WORKER = 500
 
-# Оценка числа процессов (v11): не запускаем worker, если на него приходится
-# меньше этого числа простых — иначе накладные расходы на блок перевешивают.
-MIN_PRIMES_PER_WORKER = 5000
-
-# На Windows каждый spawn-worker дороже по памяти и запуску; ограничиваем
-# число процессов консервативным пределом.
-MAX_WORKERS_WINDOWS = 16
-
-# Предел роста выделенной памяти таблицы коэффициентов T_p относительно
-# «чистых» P-битных лимбов: заголовки fmpz, округления аллокатора, временные
-# объекты.  Используется в bytes_per_coefficient().
-ALLOCATOR_OVERHEAD = 1.25
-
-# Модель стоимости для balanced_bounds(): сколько активных шагов обратного
-# прохода по m эквивалентны одному arb(p).log() при точности 332 394 бит
-# (около 100 000 десятичных цифр), и степенная поправка на точность.
-ACTIVE_STEPS_PER_LOG_AT_332K = 2000.0
-ACTIVE_STEPS_PER_LOG_EXPONENT = 0.15
+# Предел ProcessPoolExecutor на Windows (WaitForMultipleObjects).
+MAX_WORKERS_WINDOWS = 61
 
 # Какую долю свободной RAM берём, и какая её часть идёт под таблицы T_p
-# (остальное — решето, временные объекты Python/FLINT).
+# (остальное — решето, временные P-битные объекты, сам интерпретатор).
+# ALLOCATOR_OVERHEAD — во сколько раз реальная память таблицы больше суммы
+# лимбов чисел (фрагментация кучи).  Измерено: Linux/glibc ≈1.36× при 100k
+# цифр (живые объекты точно по модели, остальное — «дырки» от временных чисел
+# дрейфующей длины), Windows по профилю v7 ≈1.05×.  Для не-Windows оставлены
+# значения v7 (1.2 и 0.75: реально 0.85 бюджета таблиц, запас есть).
 MEMORY_SHARE_OF_FREE = 0.80
-TABLE_SHARE = 0.75
+if sys.platform == "win32":
+    ALLOCATOR_OVERHEAD, TABLE_SHARE = 1.12, 0.80
+else:
+    ALLOCATOR_OVERHEAD, TABLE_SHARE = 1.20, 0.75
 FALLBACK_MEMORY_BYTES = 4 << 30
+
+# Модель стоимости для балансировки блоков, в «логарифмах»: сколько ЛИШНИХ
+# активных шагов accumulate_block (сверх холостого шага рекуррентности) стоят
+# как один arb.log при точности P.  Одиночный замер профиля даёт 1730 при
+# P=332k, но под нагрузкой всех ядер шаги (упираются в память) замедляются
+# сильнее логарифмов: по блокам 100k цифр получается 64–340.  Берём середину;
+# модель лишь сдвигает границы блоков и на корректность не влияет.
+ACTIVE_STEPS_PER_LOG_AT_332K = 700.0
+ACTIVE_STEPS_PER_LOG_EXPONENT = 0.7
 
 PROGRESS_INTERVAL_SECONDS = 30.0
 # Как часто (по m) в горячем цикле проверять радиус шара и время: 2^12 шагов.
@@ -229,15 +236,23 @@ def fmt_time(seconds: float) -> str:
 
 
 def _make_output_safe() -> None:
-    """Не даёт консольной кодировке уронить расчёт из-за Unicode-символов."""
+    """Не даёт print упасть на символах (ζ, Σ, ≤) в кодировках вроде cp1251.
+
+    На Windows при перенаправлении вывода в файл/пайп Python использует
+    локальную кодировку; без этого многочасовой расчёт мог бы оборваться
+    UnicodeEncodeError в обычном print.  Вызывается при импорте, поэтому
+    действует и в дочерних (spawn) процессах.
+    """
     for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.reconfigure(errors="replace")
-        except (ValueError, OSError):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
             try:
-                stream.reconfigure(encoding="utf-8", errors="replace")
+                reconfigure(errors="replace")
             except (ValueError, OSError):
                 pass
+
+
+_make_output_safe()
 
 
 # ==========================================================================
@@ -397,8 +412,8 @@ class Resources:
 
 
 def estimate_prime_count(digits: int) -> int:
-    """Грубая оценка π(n) по числу членов n из плана: n / (ln n − 1)."""
-    n = make_plan(digits).n
+    """Грубая оценка π(n) для n ≈ 1.31·digits (n ≈ bits/log2(3+√8)): π(n) ≈ n/(ln n − 1)."""
+    n = 1.31 * digits + MIN_TERMS
     return int(n / max(1.0, math.log(n) - 1.0))
 
 
@@ -407,18 +422,18 @@ def choose_resources(digits: int, workers: int | None = None,
     """Подбирает процессы/потоки/память; явные аргументы переопределяют авто-режим.
 
     * Узкое место при больших D — сумма Σ T_p·ln p (π(n) логарифмов по P бит);
-      она делится по блокам между процессами почти без потерь.  В v11 число
-      процессов по умолчанию ограничено оценкой π(n) / MIN_PRIMES_PER_WORKER
-      (и MAX_WORKERS_WINDOWS на Windows), а не просто числом ядер.
-    * Потоки FLINT в дочерних процессах = ядра/процессы; родитель на стадиях
-      1 и 4 получает все ядра (см. compute()).
+      она делится по блокам между процессами почти без потерь, поэтому
+      процессов берём столько, сколько ядер — но не больше, чем
+      π(n)/MIN_PRIMES_PER_WORKER: на малых D запуск лишних процессов дороже
+      выигрыша (по профилю v7: 20k цифр — 12 процессов медленнее 6).
+    * Потоки FLINT = ядра/процессы, чтобы суммарно не превысить число ядер.
     * Память: 80% свободной (или значение --memory-gb), делится между процессами.
     """
     cpus = cpu_count()
     if workers is None:
         workers = min(cpus, max(1, estimate_prime_count(digits) // MIN_PRIMES_PER_WORKER))
-        if sys.platform == "win32":
-            workers = min(workers, MAX_WORKERS_WINDOWS)
+    if sys.platform == "win32":
+        workers = min(workers, MAX_WORKERS_WINDOWS)
     if memory_gb is not None:
         memory_bytes = int(memory_gb * (1 << 30))
     else:
@@ -807,9 +822,12 @@ def sum_block(coefficients: list, block,
     финальной проверкой границ шара в decimal_digits().
     """
     subtotal = arb(0)
-    for index, (p, coefficient) in enumerate(zip(block, coefficients), 1):
+    for index, p in enumerate(block, 1):
+        coefficient = coefficients[index - 1]
+        coefficients[index - 1] = None            # таблица убывает по мере использования
         if coefficient:
             subtotal += arb(coefficient) * arb(p).log()   # arb(fmpz): без копии через int
+        del coefficient
         if progress is not None:
             progress.tick(index)
     return subtotal
@@ -842,19 +860,17 @@ class BlockWorker:
         index, total, block = task
         label = f"блок {index}/{total}"
 
-        started = time.perf_counter()
         rss_before = current_rss_bytes()
+        started = time.perf_counter()
         coefficients = accumulate_block(
             self.plan, self.dn, self.spf, block,
             Progress(f"{label}, коэффициенты", self.plan.n))
-        rss_after = current_rss_bytes()
-        expected_table_bytes = len(block) * bytes_per_coefficient(self.plan.precision)
-        if (rss_before is not None and rss_after is not None
-                and expected_table_bytes > 0):
-            table_ratio = max(0.0, (rss_after - rss_before) / expected_table_bytes)
-        else:
-            table_ratio = None
         acc_seconds = time.perf_counter() - started
+        rss_after = current_rss_bytes()
+        table_ratio = None                    # факт/модель памяти таблицы (диагностика)
+        if rss_before is not None and rss_after is not None:
+            table_ratio = (rss_after - rss_before) / (
+                len(block) * bytes_per_coefficient(self.plan.precision))
 
         started = time.perf_counter()
         subtotal = sum_block(coefficients, block,
@@ -923,13 +939,13 @@ def _run_task(task):
 # ==========================================================================
 
 def bytes_per_coefficient(precision: int) -> int:
-    """Консервативная оценка памяти одного коэффициента T_p (fmpz) в списке.
+    """Расход памяти на один коэффициент T_p в таблице accumulate_block().
 
-    T_p ≈ P бит; ALLOCATOR_OVERHEAD учитывает заголовки Python/FLINT,
-    округление аллокатора и фрагментацию, +256 байт — накладные расходы
-    элемента списка/заголовка.
+    |T_p| < 0.55·2^P, значит число занимает не более ceil((P+1)/64) лимбов GMP.
+    К лимбам добавляются накладные расходы кучи (ALLOCATOR_OVERHEAD, зависит от
+    платформы — см. константы) и 256 байт на объект Python/слот списка.
     """
-    limb_bytes = (precision + 32 + 7) // 8
+    limb_bytes = (precision + 1 + 63) // 64 * 8
     return int(limb_bytes * ALLOCATOR_OVERHEAD) + 256
 
 
@@ -952,129 +968,80 @@ def minimum_memory_for_one_wave(prime_count: int, precision: int,
 
 
 def active_steps_per_log(precision: int) -> float:
-    """Сколько активных шагов обратного прохода эквивалентны одному log(p).
-
-    Опорная точка 332 394 бит соответствует примерно 100 000 десятичным
-    цифрам; при изменении точности стоимость Arb-логарифма растёт чуть
-    быстрее стоимости шага накопления (степенная поправка).
-    """
-    return (ACTIVE_STEPS_PER_LOG_AT_332K
-            * (precision / 332_394.0) ** ACTIVE_STEPS_PER_LOG_EXPONENT)
+    """Сколько «лишних» активных шагов accumulate_block стоят как один arb.log."""
+    return ACTIVE_STEPS_PER_LOG_AT_332K * (precision / 332_394.0) ** ACTIVE_STEPS_PER_LOG_EXPONENT
 
 
-def balanced_bounds(primes, plan: Plan, num_blocks: int, capacity: int):
-    """Границы блоков, сбалансированных по оценке времени.
+def balanced_bounds(primes: list[int], plan: Plan, num_blocks: int, capacity: int):
+    """Границы num_blocks подряд идущих блоков с примерно равной СТОИМОСТЬЮ или None.
 
-    Стоимость блока [i, j):
-        (j - i) + weight * (1 - Π_{p из блока} (1 - 1/p)).
-    Первое слагаемое — число логарифмов ln p в sum_block; второе — ожидаемая
-    доля активных m в обратном проходе accumulate_block, переведённая в
-    эквивалент числа логарифмов через active_steps_per_log().  Постоянная
-    для всех блоков стоимость прохода по n членам в модель не входит, так
-    как она одинакова при любом разбиении.
-
-    Возвращает список из num_blocks+1 индексов-границ (от 0 до len(primes))
-    или None, если разбиение с ограничением capacity невозможно.
+    Стоимость блока [i, j) в единицах «одно arb.log» (оно доминирует по профилю):
+        cost = (j − i)  +  n·(1 − Π_{p ∈ блок}(1 − 1/p)) / active_steps_per_log(P).
+    Второе слагаемое — лишняя работа активных шагов: m активно, если у него есть
+    простой делитель из блока (при независимости делителей доля таких m равна
+    1 − Π(1 − 1/p)).  Именно оно делает «блок малых простых» (2, 3, 5, …) самым
+    тяжёлым при равных размерах.  Границы выбираются жадно: каждый блок
+    получает долю оставшейся стоимости, но не больше capacity простых.
+    Возвращает None, если уложиться в num_blocks блоков по capacity нельзя
+    (тогда вызывающий делит поровну).
     """
     count = len(primes)
-    if num_blocks < 1 or count < num_blocks:
-        return None
-    if num_blocks == 1:
-        return [0, count] if count <= capacity else None
-    if capacity <= 0 or capacity * num_blocks < count:
-        return None
-
-    prefix = [0.0] * (count + 1)
-    for i, p in enumerate(primes):
-        prefix[i + 1] = prefix[i] + math.log1p(-1.0 / p)
-    weight = plan.n / max(1e-9, active_steps_per_log(plan.precision))
+    weight = plan.n / active_steps_per_log(plan.precision)
+    prefix = [0.0]                                   # Σ ln(1 − 1/p) по первым i простым
+    for p in primes:
+        prefix.append(prefix[-1] + math.log1p(-1.0 / p))
 
     def cost(i: int, j: int) -> float:
         return (j - i) + weight * (1.0 - math.exp(prefix[j] - prefix[i]))
 
-    def feasible(limit: float) -> bool:
-        start = 0
-        blocks = 0
-        while start < count:
-            if blocks == num_blocks or cost(start, start + 1) > limit:
-                return False
-            end = start + 1
-            max_end = min(count, start + capacity)
-            while end < max_end and cost(start, end + 1) <= limit:
-                end += 1
-            start = end
-            blocks += 1
-        return True
-
-    lo = 0.0
-    hi = cost(0, count)
-    if not feasible(hi):
-        return None
-    for _ in range(48):
-        mid = (lo + hi) / 2.0
-        if feasible(mid):
-            hi = mid
-        else:
-            lo = mid
-
     bounds = [0]
-    start = 0
-    while start < count:
-        end = start + 1
-        max_end = min(count, start + capacity)
-        while end < max_end and cost(start, end + 1) <= hi:
-            end += 1
-        bounds.append(end)
-        start = end
-
-    # Жадное разбиение по пределу hi могло дать меньше num_blocks блоков.
-    # Дробим самый длинный блок пополам: стоимость подынтервала не больше
-    # стоимости исходного блока, поэтому ограничение hi сохраняется.
-    while len(bounds) - 1 < num_blocks:
-        best = -1
-        best_len = 1
-        for b in range(len(bounds) - 1):
-            length = bounds[b + 1] - bounds[b]
-            if length > best_len:
-                best = b
-                best_len = length
-        if best < 0:
+    for k in range(num_blocks - 1):
+        i = bounds[-1]
+        remaining_blocks = num_blocks - k
+        target = cost(i, count) / remaining_blocks
+        lo, hi = i + 1, min(count - (remaining_blocks - 1), i + capacity)
+        if lo > hi:
             return None
-        a, b = bounds[best], bounds[best + 1]
-        bounds.insert(best + 1, (a + b) // 2)
-    if len(bounds) - 1 != num_blocks or bounds[-1] != count:
+        while lo < hi:                               # наименьший j с cost(i, j) ≥ target
+            mid = (lo + hi) // 2
+            if cost(i, mid) >= target:
+                hi = mid
+            else:
+                lo = mid + 1
+        j = lo
+        if j > i + 1 and abs(cost(i, j - 1) - target) < abs(cost(i, j) - target):
+            j -= 1
+        bounds.append(j)
+    if count - bounds[-1] > capacity or count - bounds[-1] < 1:
         return None
+    bounds.append(count)
     return bounds
 
 
-def split_into_blocks(primes, plan: Plan, res: Resources):
-    """Делит простые на блоки, сбалансированные по оценке стоимости.
+def split_into_blocks(primes: list[int], plan: Plan, res: Resources):
+    """Делит простые на подряд идущие блоки; возвращает (блоки, процессы, ёмкость).
 
     Размер блока ограничен памятью: на процесс приходится
-    (бюджет · TABLE_SHARE / процессы) байт под таблицу T_p. Число блоков
-    округляется вверх до кратного числу процессов. Если блоков ровно столько,
-    сколько процессов, вычисление проходит одной волной без повторных проходов.
-    Границы блоков выбираются balanced_bounds(); если он вернул None,
-    используется прежнее равномерное разбиение.
-    Возвращает (блоки, число процессов, максимальный размер блока).
+    (бюджет · TABLE_SHARE / процессы) байт под таблицу T_p.  Число блоков
+    округляется вверх до кратного числу процессов, чтобы все ядра были
+    заняты поровну (даже когда вся таблица помещается в память).
+    Границы выбирает balanced_bounds (равная стоимость, а не равная длина);
+    если памяти впритык и баланс не укладывается в ёмкость — блоки равной длины.
     """
     count = len(primes)
     workers = max(1, min(res.workers, count))
     per_coefficient = bytes_per_coefficient(plan.precision)
-    share_num, share_den = TABLE_SHARE.as_integer_ratio()
-    table_budget_bytes = res.memory_bytes * share_num // share_den
-    capacity = max(1, table_budget_bytes // (workers * per_coefficient))
+    capacity = max(1, int(res.memory_bytes * TABLE_SHARE) // (workers * per_coefficient))
 
     num_blocks = -(-count // capacity)
     if workers > 1:
         num_blocks = -(-num_blocks // workers) * workers
     num_blocks = min(num_blocks, count)
 
-    bounds = balanced_bounds(primes, plan, num_blocks, capacity)
+    bounds = balanced_bounds(primes, plan, num_blocks, capacity) if num_blocks > 1 else None
     if bounds is None:
         size = -(-count // num_blocks)
-        blocks = [primes[i:i + size] for i in range(0, count, size)]
-        return blocks, min(workers, len(blocks)), size
+        bounds = list(range(0, count, size)) + [count]
     blocks = [primes[a:b] for a, b in zip(bounds, bounds[1:])]
     return blocks, min(workers, len(blocks)), max(len(block) for block in blocks)
 
@@ -1136,15 +1103,14 @@ def sum_over_blocks(plan: Plan, dn, spf, blocks, workers: int, threads: int):
             for index, packed, acc_seconds, sum_seconds, table_ratio in results:
                 raw_sum += ints_to_ball(packed)
                 block = blocks[index - 1]
-                ratio_text = "н/д" if table_ratio is None else f"{table_ratio:.2f}"
+                memory_note = "" if table_ratio is None else f", таблица ×{table_ratio:.2f} от модели памяти"
                 say(f"      блок {index}/{len(blocks)} готов "
                     f"(p={block[0]:,}..{block[-1]:,}): коэффициенты {fmt_time(acc_seconds)}, "
-                    f"логарифмы {fmt_time(sum_seconds)}, таблица×{ratio_text}")
+                    f"логарифмы {fmt_time(sum_seconds)}{memory_note}")
         except BrokenProcessPool as exc:
             raise RuntimeError(
-                "Рабочий процесс аварийно завершился (вероятно, нехватка памяти). "
-                "Уменьшите --workers или --memory-gb и повторите расчёт."
-            ) from exc
+                "Рабочий процесс завершился аварийно (чаще всего — нехватка памяти). "
+                "Уменьшите --memory-gb или --workers: блоки станут меньше.") from exc
     finally:
         if executor is not None:
             executor.shutdown(wait=True, cancel_futures=True)
@@ -1496,45 +1462,45 @@ def self_test() -> None:
         if len(test_blocks) > test_workers:
             raise AssertionError("Минимальный RAM-бюджет не обеспечивает одну волну блоков")
 
-        # --- v11: оценка ресурсов, balanced_bounds, RSS и безопасный вывод ---------------
-        _make_output_safe()
+        # --- разбиение на блоки: покрытие, ёмкость, баланс стоимости ----------------------
+        plan = make_plan(20000)
+        ctx.prec = plan.work_prec
+        spf, primes = sieve(plan.n)
+        weight = plan.n / active_steps_per_log(plan.precision)
+        for requested, memory in ((12, 1 << 36), (6, 1 << 36), (1, 1 << 36),
+                                  (4, 24 << 20), (3, 1 << 20)):
+            res = Resources(requested, 1, memory)
+            blocks, used, size = split_into_blocks(primes, plan, res)
+            if [p for block in blocks for p in block] != list(primes):
+                raise AssertionError("Блоки не покрывают простые подряд и по одному разу")
+            capacity = max(1, int(memory * TABLE_SHARE)
+                           // (min(requested, len(primes)) * bytes_per_coefficient(plan.precision)))
+            if any(len(block) > max(capacity, -(-len(primes) // len(blocks))) for block in blocks):
+                raise AssertionError("Блок превышает ёмкость памяти")
+            if not (1 <= used <= min(requested, len(blocks))) or size != max(map(len, blocks)):
+                raise AssertionError("Неверные число процессов/размер блока")
+            if requested == 12 and memory == 1 << 36:       # много памяти: сравниваем стоимость
+                def block_cost(block):
+                    log_keep = sum(math.log1p(-1.0 / p) for p in block)
+                    return len(block) + weight * (1.0 - math.exp(log_keep))
+                costs = [block_cost(block) for block in blocks]
+                if len(blocks) % requested:
+                    raise AssertionError("Число блоков не кратно числу процессов")
+                if len(blocks[0]) >= len(blocks[-1]) or max(costs) > 1.05 * sum(costs) / len(costs):
+                    raise AssertionError(f"Стоимость блоков не выровнена: {costs}")
+        if choose_resources(1000).workers != 1:
+            raise AssertionError("На малых D должен быть один процесс")
+        if choose_resources(10 ** 7, workers=1000).workers > (61 if sys.platform == "win32" else 1000):
+            raise AssertionError("Не соблюдён предел числа процессов Windows")
         rss = current_rss_bytes()
-        if rss is not None and rss <= 0:
-            raise AssertionError("current_rss_bytes вернул неположительное значение")
-        if estimate_prime_count(1000) <= 0:
-            raise AssertionError("estimate_prime_count вернул неположительное значение")
-        if active_steps_per_log(test_plan.precision) <= 0:
-            raise AssertionError("active_steps_per_log вернул неположительное значение")
-
-        _, bp = sieve(3000)
-        bp = array("I", bp)
-        test_plan_b = _test_plan(500)
-        bounds = balanced_bounds(bp, test_plan_b, 6, len(bp))
-        if bounds is None or len(bounds) != 7 or bounds[0] != 0 or bounds[-1] != len(bp):
-            raise AssertionError("balanced_bounds вернул неверные границы")
-        if any(bounds[i] >= bounds[i + 1] for i in range(len(bounds) - 1)):
-            raise AssertionError("balanced_bounds содержит пустой блок")
-        if balanced_bounds(bp, test_plan_b, 2, len(bp) // 3) is not None:
-            raise AssertionError("balanced_bounds не заметил нехватку ёмкости")
-        bres = Resources(4, 1, 1 << 30)
-        blocks_b, workers_b, max_b = split_into_blocks(bp, test_plan_b, bres)
-        if workers_b != 4 or len(blocks_b) != 4:
-            raise AssertionError("split_into_blocks: неверное число блоков/процессов")
-        if sum(len(b) for b in blocks_b) != len(bp):
-            raise AssertionError("split_into_blocks потерял простые")
-        if max(len(b) for b in blocks_b) != max_b:
-            raise AssertionError("split_into_blocks неверно вернул максимум")
-        if [int(p) for b in blocks_b for p in b] != [int(p) for p in bp]:
-            raise AssertionError("split_into_blocks нарушил порядок простых")
-        weight_b = test_plan_b.n / max(1e-9, active_steps_per_log(test_plan_b.precision))
-
-        def block_cost(block):
-            log_keep = sum(math.log1p(-1.0 / p) for p in block)
-            return len(block) + weight_b * (1.0 - math.exp(log_keep))
-
-        costs_b = [block_cost(b) for b in blocks_b]
-        if max(costs_b) > 2.0 * min(costs_b) + 2.0:
-            raise AssertionError("split_into_blocks дал несбалансированные блоки")
+        if rss is not None and not (1 << 20) < rss < (1 << 50):
+            raise AssertionError("current_rss_bytes вернул неправдоподобное значение")
+        if bytes_per_coefficient(1000) < (1000 + 1) // 8:
+            raise AssertionError("Модель памяти занижена относительно размера числа")
+        for digits in (1000, 20000, 100000):
+            actual = len(sieve(make_plan(digits).n)[1])
+            if abs(estimate_prime_count(digits) - actual) > 0.15 * actual:
+                raise AssertionError(f"estimate_prime_count неточна при D={digits}")
 
         # --- план: независимая проверка доказанного бюджета ------------------------------
         for digits in (1, 10, 100, 1000, 12345, 10 ** 6, 10 ** 8):
@@ -1571,9 +1537,8 @@ def self_test() -> None:
         parallel = compute_quiet(300, Resources(2, 1, 6000))   # два процесса, много блоков
         if parallel.text != compute_quiet(300, Resources(1, 1, 1 << 30)).text:
             raise AssertionError("Параллельный расчёт отличается от последовательного")
-        say("SELFTEST OK: d_n, решето, помощники, коэффициенты T_p, бюджет ошибки, "
-            "цифры против OEIS/arb.const_glaisher, планирование RAM, "
-            "balanced_bounds, RSS, блоки и процессы")
+        say("SELFTEST OK: d_n, решето, помощники, коэффициенты T_p, разбиение на блоки, "
+            "бюджет ошибки, цифры против OEIS/arb.const_glaisher, блоки и процессы")
     finally:
         ctx.prec, ctx.threads = old_prec, old_threads
 
@@ -1636,7 +1601,7 @@ def main(argv=None) -> int:
         try:
             result = compute(args.digits, res, attempt)
         except RuntimeError as exc:           # обрыв рабочего процесса (нехватка памяти) и т.п.
-            print(f"ОШИБКА ВЫЧИСЛЕНИЯ: {exc}", file=sys.stderr)
+            print(f"ОШИБКА: {exc}", file=sys.stderr)
             return 3
         if result is not None:
             cert_path, digits_path = write_result(result, prefix)
